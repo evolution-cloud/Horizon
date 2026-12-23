@@ -32,7 +32,7 @@
     "default_profile": "tech-news",
     "profile_settings": {
       "finance-news": {
-        "threshold": 7.0,
+        "threshold": 6.0,
         "topic_dedup": true
       },
       "tech-blog": {
@@ -40,7 +40,7 @@
         "topic_dedup": false
       },
       "tech-news": {
-        "threshold": 7.0,
+        "threshold": 6.0,
         "topic_dedup": true
       }
     },
@@ -78,12 +78,12 @@
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
+      "fetch_top_stories": 50,
+      "min_score": 100,
       "profile": "tech-news"
     },
     "reddit": {
-      "enabled": false,
+      "enabled": true,
       "fetch_comments": 10,
       "subreddits": [
         {
