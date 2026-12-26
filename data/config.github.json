@@ -32,7 +32,7 @@
     "default_profile": "tech-news",
     "profile_settings": {
       "finance-news": {
-        "threshold": 6.0,
+        "threshold": 6.5,
         "topic_dedup": true
       },
       "tech-blog": {
@@ -40,7 +40,7 @@
         "topic_dedup": false
       },
       "tech-news": {
-        "threshold": 6.0,
+        "threshold": 6.5,
         "topic_dedup": true
       }
     },
@@ -83,7 +83,7 @@
       "profile": "tech-news"
     },
     "reddit": {
-      "enabled": true,
+      "enabled": false,
       "fetch_comments": 10,
       "subreddits": [
         {
