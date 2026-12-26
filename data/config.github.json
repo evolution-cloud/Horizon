@@ -14,8 +14,8 @@
         "api_key_env": "OPENAI_API_KEY"
       }
     ],
-    "analysis_concurrency": 4,
-    "enrichment_concurrency": 4,
+    "analysis_concurrency": 2,
+    "enrichment_concurrency": 2,
     "languages": [
       "zh",
       "en"
