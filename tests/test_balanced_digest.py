@@ -2,15 +2,18 @@ import asyncio
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 from pydantic import ValidationError
 from rich.console import Console
 
+from src.ai.enricher import EnrichmentBatchResult
 from src.models import (
     AIConfig,
     CategoryGroupConfig,
     ClassificationResult,
+    Comment,
     Config,
     ContentAnalysis,
     ContentItem,
@@ -20,6 +23,7 @@ from src.models import (
     ProfileSettingsConfig,
     SourceType,
     SourcesConfig,
+    TwitterConfig,
 )
 from src.orchestrator import HorizonOrchestrator
 from src.processing import ProfileRegistry
@@ -105,6 +109,18 @@ def test_category_groups_apply_limits_and_default_group_limit() -> None:
         "ai-mid",
     ]
     assert result.group_counts == {"other": 1, "ai": 2, "finance": 1}
+
+
+def test_shared_default_group_logs_only_the_effective_quota() -> None:
+    orchestrator = make_orchestrator(DigestConfig(
+        category_groups={"other": CategoryGroupConfig(limit=1, categories=["world"])},
+        default_group_limit=2,
+    ))
+    orchestrator.apply_balanced_digest([make_item("unmatched", 9.0, None)])
+
+    output = orchestrator.console.export_text()
+    assert output.count("other:") == 1
+    assert "other: 1/1" in output
 
 
 def test_max_items_applies_after_group_limits() -> None:
@@ -272,6 +288,7 @@ def test_appends_profiles_missing_from_configured_order() -> None:
         "tech-blog",
         "ai-creator",
         "finance-news",
+        "flightsim-news",
     ]
 
 
@@ -399,6 +416,7 @@ def test_run_applies_balanced_digest_before_enrichment(tmp_path, monkeypatch) ->
 
     async def enrich_important_items(input_items):  # type: ignore[no-untyped-def]
         enriched_ids.extend(item.id for item in input_items)
+        return EnrichmentBatchResult(succeeded_ids=list(enriched_ids))
 
     monkeypatch.setattr(orchestrator, "fetch_all_sources", fetch_all_sources)
     monkeypatch.setattr(orchestrator, "analyze_items", analyze_content)
@@ -446,6 +464,7 @@ def test_run_balances_after_twitter_reanalysis(tmp_path, monkeypatch) -> None:
 
     async def enrich_important_items(input_items):  # type: ignore[no-untyped-def]
         enriched_ids.extend(item.id for item in input_items)
+        return EnrichmentBatchResult(succeeded_ids=list(enriched_ids))
 
     monkeypatch.setattr(orchestrator, "fetch_all_sources", fetch_all_sources)
     monkeypatch.setattr(orchestrator, "analyze_items", analyze_content)
@@ -457,3 +476,40 @@ def test_run_balances_after_twitter_reanalysis(tmp_path, monkeypatch) -> None:
     asyncio.run(orchestrator.run())
 
     assert enriched_ids == ["second"]
+
+
+@pytest.mark.parametrize("response", [RuntimeError("timeout"), "not json"])
+def test_failed_twitter_reanalysis_keeps_the_first_analysis(monkeypatch, response) -> None:
+    orchestrator = make_orchestrator(DigestConfig())
+    orchestrator.config.sources = SimpleNamespace(
+        twitter=TwitterConfig(fetch_reply_text=True)
+    )
+    orchestrator.config.ai = SimpleNamespace(analysis_concurrency=1, throttle_sec=0.0)
+    orchestrator.icons = HorizonOrchestrator.icons
+    orchestrator.profiles = ProfileRegistry.load(Path("profiles"), "tech-news")
+
+    class FailingClient:
+        async def complete(self, **kwargs):  # type: ignore[no-untyped-def]
+            if isinstance(response, Exception):
+                raise response
+            return response
+
+    async def fetch_replies(self, item):  # type: ignore[no-untyped-def]
+        return [Comment(text="a reply", author="someone", source_type=SourceType.TWITTER)]
+
+    orchestrator.ai_client = FailingClient()
+    monkeypatch.setattr(
+        "src.scrapers.twitter.TwitterScraper.fetch_replies_for_item", fetch_replies
+    )
+    # Skip the retry back-off.
+    monkeypatch.setattr("asyncio.sleep", AsyncMock())
+    item = make_item("tweet", 9.0, "ai")
+    item.source_type = SourceType.TWITTER
+
+    result = asyncio.run(
+        orchestrator.select_digest_items([item], topic_dedup=False, log=False)
+    )
+
+    assert result.items == [item]
+    assert item.processing.analysis.score == 9.0
+    assert len(item.comments) == 1

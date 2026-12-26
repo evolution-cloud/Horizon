@@ -6,8 +6,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from functools import cached_property
 from pathlib import Path
+import re
 from typing import Dict, List, Literal, Optional
-from urllib.parse import unquote_plus, urlsplit
 import httpx
 from rich.console import Console
 
@@ -26,7 +26,6 @@ from .scrapers.telegram import TelegramScraper
 from .scrapers.twitter import TwitterScraper
 from .scrapers.twitter_playwright import TwitterPlaywrightScraper
 from .scrapers.openbb import OpenBBScraper
-from .scrapers.ossinsight import OSSInsightScraper
 from .scrapers.gdelt import GDELTScraper
 from .scrapers.google_news import GoogleNewsScraper
 from .ai.client import AIClient, create_ai_client
@@ -35,64 +34,28 @@ from .ai.analyzer import ContentAnalyzer
 from .ai.summarizer import DailySummarizer
 from .ai.enricher import ContentEnricher, EnrichmentBatchResult
 from .ai.tokens import get_usage_snapshot
-from .processing import ProfileRegistry
-from .processing.content import COMMENTS_MARKER, split_content
+from .processing import ProfileRegistry, deduplication, filtering
+from .processing.filtering import BalancedDigestResult
 from .processing.tools import ToolRegistry
 
 
-_TRACKING_QUERY_PARAMETERS = {
-    "_ga",
-    "dclid",
-    "fbclid",
-    "gclid",
-    "igshid",
-    "li_fat_id",
-    "mc_cid",
-    "mc_eid",
-    "msclkid",
-    "ttclid",
-    "twclid",
-    "vero_id",
-}
+_JEKYLL_ENDRAW_RE = re.compile(r"\{%-?\s*endraw\s*-?%\}", re.IGNORECASE)
 
 
-def _deduplication_url_key(url: str) -> tuple[str, str, str, str, Optional[int], str, str]:
-    """Return a conservative URL identity key for cross-source deduplication."""
-    parsed = urlsplit(url)
-    scheme = parsed.scheme.lower()
-    host = (parsed.hostname or "").lower()
-    port = parsed.port
-    if (scheme, port) in {("http", 80), ("https", 443)}:
-        port = None
+def _escape_jekyll_liquid(content: str) -> str:
+    """Wrap Markdown body in Liquid raw tags for GitHub Pages (Jekyll 3.x/4.x).
 
-    path = parsed.path.rstrip("/") or "/"
-    query_parts = []
-    for part in parsed.query.split("&") if parsed.query else []:
-        name = unquote_plus(part.partition("=")[0]).lower()
-        if name.startswith("utm_") or name in _TRACKING_QUERY_PARAMETERS:
-            continue
-        query_parts.append(part)
-
-    return (
-        scheme,
-        parsed.username or "",
-        parsed.password or "",
-        host,
-        port,
-        path,
-        "&".join(query_parts),
+    Neutralizes embedded ``{% endraw %}`` (including whitespace-control and
+    multiline variants) so untrusted titles or snippets cannot break out of
+    the raw block and execute Liquid tags.
+    """
+    if not content:
+        return content
+    escaped = _JEKYLL_ENDRAW_RE.sub(
+        lambda match: "{% endraw %}{{ '{%' }}" + match.group(0)[2:] + "{% raw %}",
+        content,
     )
-
-
-@dataclass
-class BalancedDigestResult:
-    """Items and selection statistics from balanced digest filtering."""
-
-    items: List[ContentItem]
-    enabled: bool = False
-    group_counts: Dict[str, int] = field(default_factory=dict)
-    group_limits: Dict[str, Optional[int]] = field(default_factory=dict)
-    duplicate_categories: List[str] = field(default_factory=list)
+    return "{% raw %}\n" + escaped + "\n{% endraw %}\n"
 
 
 @dataclass
@@ -238,11 +201,12 @@ class HorizonOrchestrator:
         """Share one client and account selection across the run's AI stages."""
         return create_ai_client(self.config.ai)
 
-    async def run(self, force_hours: int = None) -> None:
+    async def run(self, force_hours: Optional[int] = None) -> None:
         """Execute the complete workflow.
 
         Args:
-            force_hours: Optional override for time window in hours
+            force_hours: Hours already returned by collection_hours(). This
+                method does not check the window again.
         """
         self.console.print(
             f"[bold cyan]{self.icons['start']} Horizon - Starting aggregation...[/bold cyan]\n"
@@ -310,16 +274,25 @@ class HorizonOrchestrator:
             self.console.print("")
 
             # 6. Search related stories + enrich with background knowledge (2nd AI pass)
-            await self.enrich_items(important_items)
+            enrichment_result = await self.enrich_items(important_items)
+            if enrichment_result.status == "failure":
+                raise RuntimeError(
+                    f"Enrichment failed for all {len(important_items)} selected items: "
+                    + ", ".join(enrichment_result.failed_ids)
+                )
 
             # 7. Generate and save daily summaries for each configured language
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
             for lang in self.config.ai.languages:
+                language_items = [
+                    item for item in important_items
+                    if item.processing and lang in item.processing.artifacts
+                ]
                 summarizer = DailySummarizer(
                     profile_names=self.profiles.names,
                     profile_order=self.config.digest.profile_order,
                 )
-                summary = await summarizer.generate_summary(important_items, today, len(all_items), language=lang)
+                summary = await summarizer.generate_summary(language_items, today, len(all_items), language=lang)
 
                 # Save to data/summaries/
                 summary_path = self.storage.save_daily_summary(today, summary, language=lang)
@@ -356,7 +329,7 @@ class HorizonOrchestrator:
                             summary_content = parts[1].strip()
 
                     with open(dest_path, "w", encoding="utf-8") as f:
-                        f.write(front_matter + summary_content)
+                        f.write(front_matter + _escape_jekyll_liquid(summary_content))
 
                     self.console.print(
                         f"{self.icons['document']} Copied {lang.upper()} summary "
@@ -381,7 +354,7 @@ class HorizonOrchestrator:
                 if self.webhook_notifier:
                     await self.webhook_notifier.send_daily_summary(
                         summary=summary,
-                        important_items=important_items,
+                        important_items=language_items,
                         all_items_count=len(all_items),
                         date=today,
                         lang=lang,
@@ -428,13 +401,9 @@ class HorizonOrchestrator:
 
             raise
 
-    def _determine_time_window(self, force_hours: int = None) -> datetime:
-        if force_hours:
-            since = datetime.now(timezone.utc) - timedelta(hours=force_hours)
-        else:
-            hours = self.config.collection.time_window_hours
-            since = datetime.now(timezone.utc) - timedelta(hours=hours)
-        return since
+    def _determine_time_window(self, force_hours: Optional[int] = None) -> datetime:
+        hours = force_hours if force_hours is not None else self.config.collection.time_window_hours
+        return datetime.now(timezone.utc) - timedelta(hours=hours)
 
     async def fetch_all_sources(self, since: datetime) -> List[ContentItem]:
         """Fetch content from all configured sources.
@@ -495,10 +464,14 @@ class HorizonOrchestrator:
                 openbb_scraper = OpenBBScraper(self.config.sources.openbb, client)
                 tasks.append(self._fetch_with_progress("OpenBB", openbb_scraper, since))
 
-            # OSS Insight trending repos
+            # OSS Insight was shut down on 2026-12-04 (api.ossinsight.io returns 410 Gone).
+            # The config section is still accepted so existing configs keep loading.
             if self.config.sources.ossinsight and self.config.sources.ossinsight.enabled:
-                oss_scraper = OSSInsightScraper(self.config.sources.ossinsight, client)
-                tasks.append(self._fetch_with_progress("OSS Insight", oss_scraper, since))
+                self.console.print(
+                    f"[yellow]{self.icons['warning']} OSS Insight API was shut down on "
+                    "2026-12-04; skipping this source. Remove `sources.ossinsight` "
+                    "from your config to silence this warning.[/yellow]"
+                )
 
             # GDELT 2.0 DOC API (key-less global news)
             if self.config.sources.gdelt and self.config.sources.gdelt.enabled:
@@ -592,59 +565,8 @@ class HorizonOrchestrator:
         return item.author or "unknown"
 
     def merge_cross_source_duplicates(self, items: List[ContentItem]) -> List[ContentItem]:
-        """Merge items that point to the same URL from different sources.
-
-        This is a stable stage helper for integrations such as MCP.
-
-        Keeps the item with the richest content and combines metadata.
-
-        Args:
-            items: Items to deduplicate
-
-        Returns:
-            List[ContentItem]: Deduplicated items
-        """
-        # Group by normalized URL
-        url_groups: Dict[tuple[object, ...], List[ContentItem]] = {}
-        for item in items:
-            if isinstance(item.profile, list):
-                requested_profile: object = tuple(
-                    profile_id.strip() for profile_id in item.profile
-                )
-            else:
-                requested_profile = (item.profile or "auto").strip() or "auto"
-            key = (*_deduplication_url_key(str(item.url)), requested_profile)
-            url_groups.setdefault(key, []).append(item)
-
-        merged = []
-        for group in url_groups.values():
-            group_copies = [item.model_copy(deep=True) for item in group]
-            if len(group) == 1:
-                merged.append(group_copies[0])
-                continue
-
-            # Pick the item with the richest content as primary
-            primary = max(group_copies, key=lambda x: len(x.content or ""))
-
-            # Merge metadata and source info from other items
-            all_sources = []
-            for item in group_copies:
-                if item.source_type.value not in all_sources:
-                    all_sources.append(item.source_type.value)
-                # Merge metadata (engagement, discussion, etc.)
-                for mk, mv in item.metadata.items():
-                    if mk not in primary.metadata or not primary.metadata[mk]:
-                        primary.metadata[mk] = mv
-
-                # Append content (e.g., comments from another source)
-                if item is not primary and item.content:
-                    if primary.content and item.content not in primary.content:
-                        primary.content = (primary.content or "") + f"\n\n--- From {item.source_type.value} ---\n" + item.content
-
-            primary.metadata["merged_sources"] = all_sources
-            merged.append(primary)
-
-        return merged
+        """Merge same-URL items using the same content policy as topic dedup."""
+        return deduplication.merge_cross_source_duplicates(items)
 
     async def merge_topic_duplicates(
         self,
@@ -669,14 +591,7 @@ class HorizonOrchestrator:
         from .ai.prompting.deduplication import TOPIC_DEDUP_SYSTEM, TOPIC_DEDUP_USER
         from .ai.utils import parse_json_response
 
-        # Build the item list for the prompt
-        lines = []
-        for i, item in enumerate(items):
-            analysis = item.processing.analysis if item.processing else None
-            tags = ", ".join(analysis.tags) if analysis and analysis.tags else "—"
-            summary = analysis.summary if analysis else "—"
-            lines.append(f"[{i}] {item.title}\n    Tags: {tags}\n    Summary: {summary}")
-        items_text = "\n\n".join(lines)
+        items_text = deduplication.format_topic_items(items)
 
         try:
             ai_client = self.ai_client
@@ -700,74 +615,21 @@ class HorizonOrchestrator:
 
         if not duplicate_groups:
             return items
+        return deduplication.merge_topic_groups(
+            items,
+            duplicate_groups,
+            log=self.console.print if log else None,
+        )
 
-        def score_of(idx: int) -> float:
-            analysis = items[idx].processing.analysis if items[idx].processing else None
-            return analysis.score if analysis and analysis.score is not None else float("-inf")
-
-        # Keep valid indices only; groups that share an item describe one topic
-        if not isinstance(duplicate_groups, list):
-            duplicate_groups = []
-        parent = list(range(len(items)))
-
-        def find(idx: int) -> int:
-            while parent[idx] != idx:
-                parent[idx] = parent[parent[idx]]
-                idx = parent[idx]
-            return idx
-
-        grouped: set[int] = set()
-        for group in duplicate_groups:
-            if not isinstance(group, list):
-                continue
-            members = sorted({
-                idx
-                for idx in group
-                if isinstance(idx, int) and not isinstance(idx, bool) and 0 <= idx < len(items)
-            })
-            if len(members) < 2:
-                continue
-            grouped.update(members)
-            for idx in members[1:]:
-                parent[find(idx)] = find(members[0])
-        clusters: Dict[int, List[int]] = defaultdict(list)
-        for idx in sorted(grouped):
-            clusters[find(idx)].append(idx)
-
-        # Build a set of indices to drop (all non-primary duplicates)
-        drop_indices: set[int] = set()
-        for members in clusters.values():
-            # Highest analysis score wins; ties keep the earlier (higher-ranked) item
-            primary_idx = min(members, key=lambda idx: (-score_of(idx), idx))
-            primary = items[primary_idx]
-            for dup_idx in members:
-                if dup_idx == primary_idx:
-                    continue
-                dup = items[dup_idx]
-                # Merge the duplicate's source text before the primary's community
-                # comments so later stages still read it as source content
-                primary_parts = split_content(primary.content)
-                dup_parts = split_content(dup.content)
-                header = f"--- From {dup.source_type.value} ---"
-                main = primary_parts.main
-                if dup_parts.main and dup_parts.main not in main:
-                    main = f"{main}\n\n{header}\n{dup_parts.main}" if main else f"{header}\n{dup_parts.main}"
-                comments = primary_parts.comments
-                if dup_parts.comments and dup_parts.comments not in comments:
-                    labeled = f"{header}\n{dup_parts.comments}"
-                    comments = f"{comments}\n\n{labeled}" if comments else labeled
-                merged = main
-                if comments:
-                    merged = f"{main}\n\n{COMMENTS_MARKER}\n{comments}"
-                primary.content = merged or primary.content
-                if log:
-                    self.console.print(
-                        f"   [dim]dedup: keep [{primary_idx}] {primary.title}[/dim]\n"
-                        f"   [dim]       drop [{dup_idx}] {dup.title}[/dim]"
-                    )
-                drop_indices.add(dup_idx)
-
-        return [item for i, item in enumerate(items) if i not in drop_indices]
+    def _eligible_items(
+        self, items: List[ContentItem], threshold: Optional[float]
+    ) -> List[ContentItem]:
+        """Apply the same filters and ranking before and after re-analysis."""
+        return sorted(
+            (item for item in items if self.passes_profile_filter(item, threshold)),
+            key=filtering.score_of,
+            reverse=True,
+        )
 
     async def filter_items(
         self,
@@ -779,18 +641,7 @@ class HorizonOrchestrator:
         log: bool = True,
     ) -> FilteringPipelineResult:
         """Apply score thresholding, optional topic dedup, and digest balancing."""
-        threshold_items = []
-        for item in items:
-            if self.passes_profile_filter(item, threshold):
-                threshold_items.append(item)
-        threshold_items.sort(
-            key=lambda item: (
-                item.processing.analysis.score
-                if item.processing and item.processing.analysis and item.processing.analysis.score is not None
-                else -1
-            ),
-            reverse=True,
-        )
+        threshold_items = self._eligible_items(items, threshold)
 
         if log:
             self.console.print(
@@ -817,16 +668,7 @@ class HorizonOrchestrator:
                     )
                 else:
                     deduped_items.extend(profile_items)
-            deduped_items.sort(
-                key=lambda item: (
-                    item.processing.analysis.score
-                    if item.processing
-                    and item.processing.analysis
-                    and item.processing.analysis.score is not None
-                    else -1
-                ),
-                reverse=True,
-            )
+            deduped_items.sort(key=filtering.score_of, reverse=True)
         topic_dedup_removed = len(threshold_items) - len(deduped_items)
 
         if log and topic_dedup_removed:
@@ -868,21 +710,7 @@ class HorizonOrchestrator:
         await self._expand_twitter_discussion(candidates)
 
         # Targeted re-analysis can lower a score, so reapply profile filters.
-        eligible = [
-            item
-            for item in candidates
-            if self.passes_profile_filter(item, threshold)
-        ]
-        eligible.sort(
-            key=lambda item: (
-                item.processing.analysis.score
-                if item.processing
-                and item.processing.analysis
-                and item.processing.analysis.score is not None
-                else -1
-            ),
-            reverse=True,
-        )
+        eligible = self._eligible_items(candidates, threshold)
         balanced = self.apply_balanced_digest(eligible, log=log)
         return FilteringPipelineResult(
             items=balanced.items,
@@ -924,92 +752,25 @@ class HorizonOrchestrator:
         one configured group, the first group in config order wins.
         """
         digest = self.config.digest
-        groups = digest.category_groups
-        max_items = digest.max_items
-
-        if not groups and max_items is None and digest.default_group_limit is None:
-            return BalancedDigestResult(items=items)
-
-        sorted_items = sorted(
+        result = filtering.apply_balanced_digest(
             items,
-            key=lambda item: (
-                item.processing.analysis.score
-                if item.processing and item.processing.analysis and item.processing.analysis.score is not None
-                else -1
-            ),
-            reverse=True,
+            digest,
+            warn=self.console.print if log and digest.category_groups else None,
         )
-
-        category_to_group: Dict[str, str] = {}
-        duplicate_categories: List[str] = []
-        for group_key, group in groups.items():
-            for category in group.categories:
-                if category in category_to_group:
-                    if category_to_group[category] != group_key:
-                        duplicate_categories.append(category)
-                    continue
-                category_to_group[category] = group_key
-
-        if log:
-            for category in sorted(set(duplicate_categories)):
-                first_group = category_to_group[category]
-                self.console.print(
-                    f"[yellow]Warning: category '{category}' is configured in multiple "
-                    f"groups; using '{first_group}'.[/yellow]"
-                )
-
-        selected: List[tuple[ContentItem, str]] = []
-        group_counts: Dict[str, int] = defaultdict(int)
-        default_group = digest.default_group
-
-        for item in sorted_items:
-            if digest.group_by == "profile":
-                category = (
-                    item.processing.classification.profile if item.processing else None
-                )
-            else:
-                category = item.metadata.get("category")
-            group_key = (
-                category_to_group.get(category, default_group)
-                if isinstance(category, str)
-                else default_group
-            )
-
-            if group_key in groups:
-                limit = groups[group_key].limit
-            else:
-                limit = digest.default_group_limit
-
-            if limit is not None and group_counts[group_key] >= limit:
-                continue
-
-            selected.append((item, group_key))
-            group_counts[group_key] += 1
-
-        if max_items is not None:
-            selected = selected[:max_items]
-
-        final_counts: Dict[str, int] = defaultdict(int)
-        for _, group_key in selected:
-            final_counts[group_key] += 1
-
-        group_limits: Dict[str, Optional[int]] = {
-            group_key: group.limit for group_key, group in groups.items()
-        }
-        group_limits.setdefault(default_group, digest.default_group_limit)
-
-        if log:
+        if log and result.enabled:
+            default_group = digest.default_group
+            final_counts = result.group_counts
             self.console.print(
                 f"{self.icons['balance']} Balanced digest selected "
-                f"{len(selected)}/{len(items)} items"
+                f"{len(result.items)}/{len(items)} items"
             )
-            for group_key, group in groups.items():
+            for group_key, group in digest.category_groups.items():
                 label = group.name or group_key
                 self.console.print(
                     f"      {self.icons['detail']} {label}: "
                     f"{final_counts.get(group_key, 0)}/{group.limit}"
                 )
-            if (
+            if default_group not in digest.category_groups and (
                 final_counts.get(default_group, 0)
                 or digest.default_group_limit is not None
             ):
@@ -1024,13 +785,7 @@ class HorizonOrchestrator:
                 )
             self.console.print("")
 
-        return BalancedDigestResult(
-            items=[item for item, _ in selected],
-            enabled=True,
-            group_counts=dict(final_counts),
-            group_limits=group_limits,
-            duplicate_categories=sorted(set(duplicate_categories)),
-        )
+        return result
 
     async def _expand_twitter_discussion(self, items: List[ContentItem]) -> None:
         """Second-stage: fetch reply text for important Twitter items and re-analyze.
@@ -1067,11 +822,13 @@ class HorizonOrchestrator:
             expanded = []
             for item in twitter_items:
                 try:
-                    reply_lines = await scraper.fetch_replies_for_item(item)
-                    if TwitterScraper.append_discussion_content(item, reply_lines):
+                    replies = await scraper.fetch_replies_for_item(item)
+                    before_count = len(item.comments)
+                    if TwitterScraper.append_discussion_content(item, replies):
+                        added_count = len(item.comments) - before_count
                         expanded.append(item)
                         self.console.print(
-                            f"   {self.icons['discussion']} {len(reply_lines)} replies "
+                            f"   {self.icons['discussion']} {added_count} replies "
                             f"added to: {item.title[:60]}"
                         )
                 except Exception as exc:
@@ -1092,7 +849,12 @@ class HorizonOrchestrator:
             concurrency=self.config.ai.analysis_concurrency,
             throttle_sec=self.config.ai.throttle_sec,
         )
+        previous = [item.processing.analysis for item in expanded]
         await analyzer.analyze_batch(expanded)
+        # A failed re-analysis leaves no score; keep the one the item already had.
+        for item, analysis in zip(expanded, previous):
+            if item.processing.analysis.score is None:
+                item.processing.analysis = analysis
 
     async def enrich_items(self, items: List[ContentItem]) -> EnrichmentBatchResult:
         """Enrich items with background knowledge (2nd AI pass).
@@ -1148,4 +910,10 @@ class HorizonOrchestrator:
             throttle_sec=self.config.ai.throttle_sec,
         )
 
-        return await analyzer.analyze_batch(items)
+        analyzed = await analyzer.analyze_batch(items)
+        # Zero is a valid score; only missing scores indicate failed analysis.
+        if items and not any(filtering.score_of(item) >= 0 for item in analyzed):
+            raise RuntimeError(
+                f"AI analysis failed for all {len(items)} items: no valid scores returned."
+            )
+        return analyzed
