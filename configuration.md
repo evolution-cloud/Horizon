@@ -112,6 +112,15 @@ rules, and block tool permissions.
 
 Configure which AI model analyzes and enriches your content.
 
+Set `ai.languages` to `["ru"]` for Russian Markdown digests or `["en", "ru"]`
+to produce both English and Russian digests. The same language setting applies
+to the overview and individual articles in multipart Markdown webhooks, webhook
+message titles, Feishu/Lark collapsible cards, and WeChat delivery notes.
+
+Fixed interface text (headings, labels, dates, message titles) is built in for
+`en`, `zh`, and `ru`. Other language tags still get AI-generated content in that
+language, but the fixed interface text falls back to English.
+
 For eligible ChatGPT subscribers, [Sign in with ChatGPT](chatgpt.md) provides an
 optional `openai-chatgpt` provider using the official ChatGPT plan-usage flow.
 Run `uv run horizon-chatgpt login`, then select a model with
@@ -143,6 +152,50 @@ Common API key variable names:
 | Aliyun DashScope | `DASHSCOPE_API_KEY` |
 | Doubao | `DOUBAO_API_KEY` |
 | DeepSeek | `DEEPSEEK_API_KEY` |
+| Atlas Cloud | `ATLASCLOUD_API_KEY` |
+
+**Ordered model fallback**:
+
+Use `ai.models` instead of top-level `provider`, `model`, `api_key_env` or
+`provider_chain` to choose each model and endpoint explicitly. Existing
+single-model and `provider_chain` configurations still work without changes.
+
+```json
+{
+  "ai": {
+    "models": [
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "api_key_env": "DEEPSEEK_API_KEY"
+      },
+      {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "api_key_env": "OPENAI_API_KEY"
+      },
+      {
+        "provider": "openai",
+        "model": "qwen3.5",
+        "base_url": "https://example.com/v1",
+        "api_key_env": "QWEN_API_KEY"
+      }
+    ],
+    "temperature": 0.3,
+    "languages": ["zh"]
+  }
+}
+```
+
+Replace the example URL with your own OpenAI-compatible endpoint. Each request
+starts at the first entry. On an empty response, rate limit, billing error
+(HTTP 402), server error (HTTP 5xx), connection failure or other supported
+fallback error, Horizon sends the same prompts to the next entry. The first
+nonblank response wins. Other errors stop the request.
+
+The list must contain at least one entry. Providers may repeat. Set connection
+options and `extra_body` on each entry; keep `temperature`, `max_tokens`,
+`languages`, throttling and concurrency settings on `ai`.
 
 **Anthropic Claude**:
 
@@ -170,7 +223,7 @@ temperature in the same call, with at most one retry per parameter.
 {
   "ai": {
     "provider": "openai",
-    "model": "gpt-4",
+    "model": "gpt-5.6-sol",
     "api_key_env": "OPENAI_API_KEY",
     "throttle_sec": 0
   }
@@ -276,6 +329,21 @@ request:
 ```
 
 Use the [DashScope compatible-mode](https://help.aliyun.com/zh/dashscope/developer-reference/use-dashscope-by-calling-openai-api) endpoint. Set `DASHSCOPE_API_KEY` in your `.env`. Optional: set `base_url` to override the default `https://dashscope.aliyuncs.com/compatible-mode/v1`.
+
+**Atlas Cloud** (OpenAI-compatible gateway):
+
+```json
+{
+  "ai": {
+    "provider": "atlascloud",
+    "model": "deepseek-ai/deepseek-v4-flash",
+    "api_key_env": "ATLASCLOUD_API_KEY",
+    "throttle_sec": 0
+  }
+}
+```
+
+Create a key in the [Atlas Cloud console](https://console.atlascloud.ai/api-keys?utm_source=github&utm_medium=link&utm_campaign=Horizon) and set `ATLASCLOUD_API_KEY` in your `.env`. The default `base_url` is `https://api.atlascloud.ai/v1`. Model ids use the `vendor/model` form; list the current ones with `GET https://api.atlascloud.ai/v1/models`.
 
 **Ollama**:
 
@@ -535,8 +603,8 @@ Requires an [Apify](https://apify.com) account. Set `APIFY_TOKEN` in your `.env`
 - `keywords` — independent X search queries fetched via Apify scweet `source_mode: "search"`. These search beyond the configured `users`; they do not filter those users' timelines. Playwright mode logs a warning and skips keyword fetching.
 - `fetch_limit` — in Apify mode, the requested tweet limit per actor run is `max(100, fetch_limit)`. All configured users share one profile run, and each non-empty keyword query starts a separate search run. This is not a total limit for the Twitter source.
 - `category` — optional tag for balanced digest grouping (applies to all tweets from this source)
-- `fetch_reply_text` — when `true`, fetch actual reply bodies for important tweets and append them under `--- Top Comments ---` so the AI can factor in community discussion. Disabled by default.
-- `max_replies_per_tweet` — maximum reply lines to append per tweet (default: 3)
+- `fetch_reply_text` — when `true`, fetch actual reply bodies for important tweets and add them to each tweet's `comments` as typed entries (author, text, likes as `score`, reply count as `replies`). AI prompts render them under `--- Top Comments ---` so the AI can factor in community discussion. Disabled by default.
+- `max_replies_per_tweet` — maximum reply comments to store per tweet (default: 3)
 - `max_tweets_to_expand` — cap on how many tweets get reply expansion per run, to control Apify credit usage (default: 10)
 - `reply_min_likes` — only include replies with at least this many likes (default: 0)
 
@@ -592,34 +660,9 @@ uv pip install --only-binary=:all: openbb openbb-benzinga
 
 OpenBB provider credentials are handled by the OpenBB SDK itself, using its own environment variables or user settings. Horizon does not pass those secrets through the active config file.
 
-### OSS Insight (Trending GitHub Repos)
+### OSS Insight (Removed)
 
-Pulls top star-gain repositories from the [OSS Insight](https://ossinsight.io) public API, which aggregates GitHub WatchEvents. Useful for surfacing repos that are gaining stars right now without needing to scrape GitHub Trending or query BigQuery.
-
-```json
-{
-  "sources": {
-    "ossinsight": {
-      "enabled": true,
-      "period": "past_24_hours",
-      "languages": ["All", "Python", "TypeScript"],
-      "keywords": [],
-      "min_stars": 10,
-      "max_items": 30,
-      "category": "oss-trending"
-    }
-  }
-}
-```
-
-- `period` — time window for star-gain ranking. Supported: `past_24_hours`, `past_28_days`. (`past_7_days` is currently broken upstream.)
-- `languages` — primary language buckets to query. Use `"All"` for the full ranking, or any GitHub language label such as `"Python"`, `"TypeScript"`, `"Rust"`, `"Jupyter Notebook"`. The scraper fans out one request per language and merges results.
-- `keywords` — optional case-insensitive substrings matched against `description`, `collection_names`, and `repo_name`. Only repos containing at least one keyword pass through. Leave empty to ingest everything trending.
-- `min_stars` — drop repos with fewer than this many stars gained in the period.
-- `max_items` — final cap after merging and sorting by `stars_gained` descending.
-- `category` — optional tag for balanced digest grouping (e.g., `"oss-trending"`)
-
-No API key is required.
+OSS Insight [shut down on December 4, 2026](https://ossinsight.io/blog/ossinsight-is-shutting-down), and `api.ossinsight.io` now returns `410 Gone`. The OSS Insight source has been removed. Existing configs that still contain a `sources.ossinsight` section continue to load, but the section is ignored; if it is enabled, Horizon prints a warning on each run. Remove the section from your config to silence it.
 
 ## Filtering
 
@@ -682,9 +725,13 @@ digest limits:
   `categories` lists then contain profile IDs.
 - `default_group`: Group key for items whose category (or profile, with
   `group_by: "profile"`) does not match any configured group. Default is
-  `other`.
-- `default_group_limit`: Optional positive limit for unmatched items. If omitted,
-  unmatched items are unlimited except for `max_items`.
+  `other`. Use a different key, such as `uncategorized`, if `category_groups`
+  already defines an `other` quota and you want unmatched items counted
+  separately. Reusing a key makes matched and unmatched items share that
+  configured group's limit.
+- `default_group_limit`: Optional positive limit for unmatched items. It applies
+  only when `default_group` is not a key in `category_groups`. In that case, if
+  this limit is omitted, unmatched items are unlimited except for `max_items`.
 
 Balanced digest filtering runs after configured profile filtering and topic
 deduplication, but before enrichment. This reduces enrichment calls to only the
@@ -695,7 +742,7 @@ All source types support a `category` field: `sources.rss[].category`,
 `sources.github[].category`, `sources.hackernews.category`,
 `sources.reddit.subreddits[].category`, `sources.reddit.users[].category`,
 `sources.telegram.channels[].category`, `sources.twitter.category`,
-`sources.openbb.watchlists[].category`, `sources.ossinsight.category`,
+`sources.openbb.watchlists[].category`,
 `sources.gdelt.category`, and `sources.google_news.category`.
 Sources without a category set enter the default group.
 
@@ -965,7 +1012,7 @@ To keep the group chat compact while still allowing readers to browse the full b
 }
 ```
 
-With this layout, Horizon sends one interactive card containing the overview and one collapsed panel per selected item. Each panel can be expanded in Feishu to read the full item detail. The regular `request_body` template is ignored for this rendered card.
+With this layout, Horizon sends one interactive card containing the overview and one collapsed panel per selected item. Each panel can be expanded in Feishu to read the full item detail. The regular `request_body` template is ignored for this rendered card. Failure and manual notifications are sent as a plain card with the message title and text, unless you set `request_body`, which is then used for them.
 
 ```json
 {
@@ -1004,6 +1051,8 @@ With this layout, Horizon sends one interactive card containing the overview and
 ### Testing
 
 Use `horizon-webhook` to preview or send a test notification without running the full pipeline:
+
+Dry-run previews remove URL query strings and redact token-bearing Discord and Slack webhook paths.
 
 ```bash
 uv run horizon-webhook --dry-run
