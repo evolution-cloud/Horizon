@@ -82,6 +82,25 @@ def test_validate_config_smoke(tmp_path: Path) -> None:
     assert result["missing_env"] == []
 
 
+def test_validate_config_checks_model_list_keys(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("HZ_TEST_FIRST", "configured")
+    monkeypatch.delenv("HZ_TEST_BACKUP", raising=False)
+    models = [
+        {"provider": "openai", "model": "primary", "api_key_env": "HZ_TEST_FIRST"},
+        {"provider": "openai", "model": "backup", "api_key_env": "HZ_TEST_BACKUP"},
+    ]
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps({"ai": {"models": models}, "sources": {}}))
+    service = HorizonPipelineService(runs_root=tmp_path / "mcp-runs")
+    result = asyncio.run(service.validate_config(
+        horizon_path=str(Path(__file__).resolve().parents[1]),
+        config_path=str(path),
+        check_env=True,
+    ))
+    assert result["ai"]["model"] == "primary"
+    assert result["missing_env"] == ["HZ_TEST_BACKUP"]
+
+
 def test_validate_config_rejects_unknown_group_by_profile(tmp_path: Path) -> None:
     repo_root = Path(__file__).resolve().parents[1]
     config = json.loads(
@@ -218,6 +237,26 @@ def test_fetch_items_uses_public_orchestrator_api(tmp_path: Path, monkeypatch) -
     assert result["fetched"] == 1
     assert result["raw_before_merge"] == 2
     assert service.run_store.load_items(result["run_id"], "raw")[0]["id"] == "item-1"
+
+
+def test_fetch_items_reports_run_id_collision_without_replacing_existing_run(
+    tmp_path: Path, monkeypatch
+) -> None:
+    service = HorizonPipelineService(runs_root=tmp_path / "mcp-runs")
+    run_id = service.run_store.create_run("run-existing")
+    service.run_store.save_items(run_id, "raw", [{"id": "original"}])
+
+    monkeypatch.setattr(
+        service,
+        "_build_context",
+        lambda **kwargs: (SimpleNamespace(), ["rss"], []),
+    )
+    monkeypatch.setattr(service, "_orchestrator", lambda ctx: object())
+
+    with pytest.raises(HorizonMcpError, match="HZ_RUN_ID_EXISTS"):
+        asyncio.run(service.fetch_items(hours=6, run_id=run_id))
+
+    assert service.run_store.load_items(run_id, "raw") == [{"id": "original"}]
 
 
 def test_fetch_items_includes_fetch_report_in_response_and_metadata(

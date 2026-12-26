@@ -17,6 +17,8 @@ class SourceType(str, Enum):
     TELEGRAM = "telegram"
     TWITTER = "twitter"
     OPENBB = "openbb"
+    # Retired: OSS Insight shut down on 2026-12-04. Kept so previously stored
+    # items with source_type="ossinsight" still deserialize.
     OSSINSIGHT = "ossinsight"
     GDELT = "gdelt"
     GOOGLE_NEWS = "google_news"
@@ -38,10 +40,13 @@ SOURCE_REGISTRY = {
     SourceType.TELEGRAM.value: SourceDefinition("telegram", item_fields=("channels",)),
     SourceType.TWITTER.value: SourceDefinition("twitter", item_fields=("users", "keywords")),
     SourceType.OPENBB.value: SourceDefinition("openbb", item_fields=("watchlists",)),
-    SourceType.OSSINSIGHT.value: SourceDefinition("ossinsight"),
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
 }
+
+# Source types that no longer have a working scraper and are excluded from
+# SOURCE_REGISTRY. Their config sections are still accepted but ignored.
+RETIRED_SOURCE_TYPES = frozenset({SourceType.OSSINSIGHT.value})
 
 ProfileRoute = Optional[Union[str, List[str]]]
 
@@ -100,6 +105,18 @@ class ProcessingResult(BaseModel):
     artifacts: Dict[str, ContentArtifact] = Field(default_factory=dict)
 
 
+class Comment(BaseModel):
+    """A community comment attached to a content item."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    text: str
+    author: Optional[str] = None
+    score: Optional[int] = None
+    replies: Optional[int] = None
+    source_type: Optional[SourceType] = None
+
+
 class ContentItem(BaseModel):
     """Unified content item model from any source."""
 
@@ -110,6 +127,7 @@ class ContentItem(BaseModel):
     title: str
     url: HttpUrl
     content: Optional[str] = None
+    comments: List[Comment] = Field(default_factory=list)
     author: Optional[str] = None
     published_at: datetime
     fetched_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -130,7 +148,9 @@ class AIProvider(str, Enum):
     DOUBAO = "doubao"
     MINIMAX = "minimax"
     DEEPSEEK = "deepseek"
+    ATLASCLOUD = "atlascloud"
     OLLAMA = "ollama"
+    LITELLM = "litellm"
 
 
 # Provider-specific defaults used by setup and provider-chain expansion.
@@ -141,7 +161,7 @@ AI_PROVIDER_DEFAULTS = {
         "base_url": None,
     },
     AIProvider.OPENAI: {
-        "model": "gpt-4",
+        "model": "gpt-5.6-sol",
         "api_key_env": "OPENAI_API_KEY",
         "base_url": None,
     },
@@ -163,7 +183,7 @@ AI_PROVIDER_DEFAULTS = {
         "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
     },
     AIProvider.GEMINI: {
-        "model": "gemini-1.5-flash",
+        "model": "gemini-3.6-flash",
         "api_key_env": "GOOGLE_API_KEY",
         "base_url": None,
     },
@@ -182,30 +202,38 @@ AI_PROVIDER_DEFAULTS = {
         "api_key_env": "DEEPSEEK_API_KEY",
         "base_url": "https://api.deepseek.com",
     },
+    AIProvider.ATLASCLOUD: {
+        "model": "deepseek-ai/deepseek-v4-flash",
+        "api_key_env": "ATLASCLOUD_API_KEY",
+        "base_url": "https://api.atlascloud.ai/v1",
+    },
     AIProvider.OLLAMA: {
         "model": "llama3.1",
         "api_key_env": "",
         "base_url": "http://localhost:11434/v1",
     },
+    # The model string picks the upstream (anthropic/..., bedrock/..., vertex_ai/...).
+    # Without a base_url LiteLLM calls the provider directly with its own env
+    # vars; with one, requests go through a LiteLLM proxy.
+    AIProvider.LITELLM: {
+        "model": "openai/gpt-4.1-mini",
+        "api_key_env": "LITELLM_API_KEY",
+        "base_url": None,
+    },
 }
 
 
-class AIConfig(BaseModel):
-    """AI client configuration."""
+class AIModelConfig(BaseModel):
+    """Connection and request options for one model."""
+
+    model_config = ConfigDict(extra="forbid")
 
     provider: AIProvider
-    provider_chain: Optional[str] = None
     model: str
     base_url: Optional[str] = None
     api_key_env: str
     chatgpt_account: Optional[str] = None
     extra_body: Optional[Dict[str, Any]] = None
-    temperature: float = 0.3
-    max_tokens: int = 4096
-    throttle_sec: float = 0.0
-    analysis_concurrency: int = 1
-    enrichment_concurrency: int = 1
-    languages: List[str] = Field(default_factory=lambda: ["en"])
     # Azure OpenAI specific; required when provider == AZURE
     azure_endpoint_env: Optional[str] = None
     api_version: Optional[str] = None
@@ -220,9 +248,6 @@ class AIConfig(BaseModel):
 
     @model_validator(mode="after")
     def validate_chatgpt_settings(self) -> "AIConfig":
-        chain = [name.strip() for name in (self.provider_chain or "").split(",")]
-        if "openai-chatgpt" in chain and self.provider != AIProvider.OPENAI_CHATGPT:
-            raise ValueError("ChatGPT in provider_chain requires ai.provider=openai-chatgpt and its account-specific model")
         if self.provider == AIProvider.OPENAI_CHATGPT:
             if not self.model.strip():
                 raise ValueError("Choose a ChatGPT model using horizon-chatgpt models")
@@ -234,6 +259,15 @@ class AIConfig(BaseModel):
                 raise ValueError("openai-chatgpt uses OAuth; leave api_key_env empty")
         return self
 
+
+class AISettings(BaseModel):
+    temperature: float = 0.3
+    max_tokens: int = 4096
+    throttle_sec: float = 0.0
+    analysis_concurrency: int = 1
+    enrichment_concurrency: int = 1
+    languages: List[str] = Field(default_factory=lambda: ["en"])
+
     @field_validator("languages")
     @classmethod
     def validate_languages(cls, languages: List[str]) -> List[str]:
@@ -242,7 +276,46 @@ class AIConfig(BaseModel):
         invalid = [language for language in languages if not language_tag.fullmatch(language)]
         if invalid:
             raise ValueError(f"invalid language code: {invalid[0]!r}")
+        language_keys = [language.replace("_", "-").casefold() for language in languages]
+        if len(language_keys) != len(set(language_keys)):
+            raise ValueError("output languages must be unique")
         return languages
+
+
+class AIConfig(AISettings, AIModelConfig):
+    """Single model, optionally with the legacy provider chain."""
+
+    model_config = ConfigDict(extra="ignore")
+    provider_chain: Optional[str] = None
+
+    @model_validator(mode="after")
+    def validate_chatgpt_chain(self):
+        chain = [name.strip() for name in (self.provider_chain or "").split(",")]
+        if "openai-chatgpt" in chain and self.provider != AIProvider.OPENAI_CHATGPT:
+            raise ValueError("ChatGPT in provider_chain requires ai.provider=openai-chatgpt and its account-specific model")
+        return self
+
+
+class AIModelList(AISettings):
+    """Ordered alternatives sharing the same generation settings."""
+
+    model_config = ConfigDict(extra="forbid")
+    models: List[AIModelConfig] = Field(min_length=1)
+
+    @field_validator("models")
+    @classmethod
+    def validate_models(cls, models: List[AIModelConfig]) -> List[AIModelConfig]:
+        if any(not entry.model.strip() for entry in models):
+            raise ValueError("Each ai.models entry needs a non-empty model name")
+        return models
+
+    def client_configs(self) -> List[AIConfig]:
+        shared = self.model_dump(exclude={"models"})
+        return [AIConfig(**shared, **entry.model_dump()) for entry in self.models]
+
+
+def configured_models(ai: AIConfig | AIModelList) -> List[AIModelConfig]:
+    return ai.models if isinstance(ai, AIModelList) else [ai]
 
 
 class GitHubSourceConfig(BaseModel):
@@ -270,6 +343,8 @@ class HackerNewsConfig(BaseModel):
 class ExtractorType(str, Enum):
     TRAFILATURA = "trafilatura"
     FIRECRAWL = "firecrawl"
+    OUTCRAWL = "outcrawl"
+    SPECSTREAM = "specstream"
 
 
 class TrafilaturaExtractorConfig(BaseModel):
@@ -284,8 +359,24 @@ class FirecrawlExtractorConfig(BaseModel):
     only_main_content: bool = True
 
 
+class OutcrawlExtractorConfig(BaseModel):
+    type: Literal[ExtractorType.OUTCRAWL] = ExtractorType.OUTCRAWL
+    api_key_env: str = "OUTCRAWL_API_KEY"
+    only_main_content: bool = True
+
+
+class SpecStreamExtractorConfig(BaseModel):
+    type: Literal[ExtractorType.SPECSTREAM] = ExtractorType.SPECSTREAM
+    api_key_env: str = "SPECSTREAM_API_KEY"
+
+
 ExtractorConfig = Annotated[
-    Union[TrafilaturaExtractorConfig, FirecrawlExtractorConfig],
+    Union[
+        TrafilaturaExtractorConfig,
+        FirecrawlExtractorConfig,
+        OutcrawlExtractorConfig,
+        SpecStreamExtractorConfig,
+    ],
     Field(discriminator="type"),
 ]
 
@@ -417,14 +508,12 @@ class OpenBBConfig(BaseModel):
 
 
 class OSSInsightConfig(BaseModel):
-    """OSS Insight trending repos source configuration.
+    """Deprecated OSS Insight source configuration.
 
-    Pulls top star-gain repositories from the OSS Insight public API and
-    emits them as ContentItems. Optional `keywords` filter limits results
-    to repos whose description, repo name, or collection names contain at
-    least one of the listed substrings (case-insensitive). Leave
-    `keywords` empty to ingest everything trending in the configured
-    languages.
+    OSS Insight shut down on 2026-12-04 and api.ossinsight.io now returns
+    410 Gone. This model is kept only so existing configs containing a
+    `sources.ossinsight` section still load; the section is ignored and a
+    warning is printed when `enabled` is true.
     """
 
     enabled: bool = False
@@ -581,7 +670,18 @@ class CollectionConfig(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    # Positivity is collection_hours(), applied once before a run. This field
+    # stores the configured number and does not check it again.
     time_window_hours: int = 24
+
+    @field_validator("time_window_hours", mode="before")
+    @classmethod
+    def reject_boolean_time_window(cls, value: Any) -> Any:
+        # Pydantic's lax int conversion accepts bool as 0/1, so reject it before
+        # collection_hours() can only see the coerced integer.
+        if isinstance(value, bool):
+            raise ValueError("time_window_hours must be an integer, not a boolean")
+        return value
 
 
 class DigestConfig(BaseModel):
@@ -611,7 +711,8 @@ class Config(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    ai: AIConfig
+    ai: AIConfig | AIModelList
+
     sources: SourcesConfig
     collection: CollectionConfig = Field(default_factory=CollectionConfig)
     digest: DigestConfig = Field(default_factory=DigestConfig)
@@ -621,3 +722,12 @@ class Config(BaseModel):
     email: Optional[EmailConfig] = None
     webhook: Optional[WebhookConfig] = None
     wechat: Optional[WeChatConfig] = None
+
+    @field_validator("ai", mode="before")
+    @classmethod
+    def parse_ai(cls, value: Any) -> Any:
+        # Do not let the permissive legacy parser silently discard a model list.
+        if isinstance(value, dict):
+            schema = AIModelList if "models" in value else AIConfig
+            return schema.model_validate(value)
+        return value

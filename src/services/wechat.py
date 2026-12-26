@@ -9,14 +9,15 @@ import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from enum import Enum
-from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any, Optional
 
 import httpx
 from rich.console import Console
 
+from .. import __version__
 from .._file_utils import _atomic_write_text
+from ..ai.localization import get_labels
 from ..ai.markdown_utils import clean_app_summary_markdown
 from ..console_icons import get_icons
 from ..models import WeChatConfig
@@ -33,10 +34,7 @@ API_TIMEOUT = 15.0
 LONG_POLL_TIMEOUT = 35.0
 CONTEXT_REFRESH_TIMEOUT = 8.0
 
-try:
-    ILINK_BOT_AGENT = f"Horizon/{version('horizon')}"
-except PackageNotFoundError:  # pragma: no cover
-    ILINK_BOT_AGENT = "Horizon/0.1.0"
+ILINK_BOT_AGENT = f"Horizon/{__version__}"
 
 
 def _client_version_number(value: str) -> int:
@@ -268,10 +266,7 @@ def plan_chunks(text: str, limit: int, lang: str, remaining: int = CONTEXT_MESSA
     text = format_markdown_for_wechat(text)
     chunks = split_text_chunks(text, limit)
     if chunks and remaining - len(chunks) <= 2:
-        footer = "\n\n> " + (
-            "回复任意消息，以补充微信推送额度。" if lang == "zh"
-            else "Reply to the bot to renew the WeChat reply budget."
-        )
+        footer = "\n\n> " + get_labels(lang)["wechat_budget_footer"]
         if len(footer) < limit:
             chunks = split_text_chunks(text, limit - len(footer))
             # Remind the reader before the estimated budget runs out, even on a partial delivery.

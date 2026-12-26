@@ -2,14 +2,18 @@
 
 import asyncio
 import logging
+import math
 import re
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import List, Optional
+from urllib.parse import urlsplit
 
 import httpx
 from bs4 import BeautifulSoup
 
 from .base import BaseScraper, FetchResult
+from .. import __version__
 from ..models import ContentItem, TelegramConfig, TelegramChannelConfig, SourceType
 
 logger = logging.getLogger(__name__)
@@ -20,7 +24,7 @@ TELEGRAM_WEB_BASES = (
     "https://t.me/s",
 )
 TELEGRAM_LINK_BASE = "https://telegram.me"
-USER_AGENT = "Mozilla/5.0 (compatible; Horizon/1.0; +https://github.com/thysrael/horizon)"
+USER_AGENT = f"Mozilla/5.0 (compatible; Horizon/{__version__}; +https://github.com/thysrael/horizon)"
 
 
 class TelegramScraper(BaseScraper):
@@ -52,7 +56,17 @@ class TelegramScraper(BaseScraper):
             try:
                 response = await self.client.get(url, headers=headers, follow_redirects=True, timeout=120.0)
                 if response.status_code == 429:
-                    retry_after = int(response.headers.get("Retry-After", 5))
+                    try:
+                        retry_after = int(response.headers.get("Retry-After", 5))
+                    except ValueError:
+                        try:
+                            retry_at = parsedate_to_datetime(response.headers["Retry-After"])
+                            if retry_at.tzinfo is None:
+                                retry_at = retry_at.replace(tzinfo=timezone.utc)
+                            retry_after = math.ceil((retry_at - datetime.now(timezone.utc)).total_seconds())
+                        except (TypeError, ValueError, OverflowError):
+                            retry_after = 5
+                    retry_after = max(0, retry_after)
                     logger.warning("Telegram rate limited for %s, retrying after %ds", cfg.channel, retry_after)
                     await asyncio.sleep(retry_after)
                     response = await self.client.get(url, headers=headers, follow_redirects=True, timeout=120.0)
@@ -131,7 +145,13 @@ class TelegramScraper(BaseScraper):
         canonical_url = msg_url
         for a in text_el.find_all("a", href=True):
             href = a["href"]
-            if href.startswith("http") and "t.me" not in href:
+            try:
+                parsed = urlsplit(href)
+            except ValueError:
+                continue
+            if parsed.scheme in {"http", "https"} and parsed.hostname not in {
+                "t.me", "telegram.me", "telegram.dog",
+            } and parsed.hostname:
                 canonical_url = href
                 break
 
