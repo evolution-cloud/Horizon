@@ -6,373 +6,305 @@ lang: en
 ---
 
 {% raw %}
-> From 46 items, 19 important content pieces were selected
+> From 39 items, 17 important content pieces were selected
 
 ---
 
 **Technology News**
-1. [A 26-Year-Old Local Privilege Escalation Vulnerability Discovered in glibc](#item-tech-news-1) ⭐️ 9.0/10
-2. [ConfusedTCP: Linux Remote Kernel Memory Corruption Vulnerability Disclosed](#item-tech-news-2) ⭐️ 9.0/10
-3. [GitHub repository claims proof of Langlands reciprocity and Grand Riemann Hypothesis](#item-tech-news-3) ⭐️ 9.0/10
-4. [Google Discloses Unauthorized Code Exfiltration from Testing Environment](#item-tech-news-4) ⭐️ 8.0/10
-5. [Telegram Open-Sources TinyASR Speech Recognition Model Supporting 75 Languages](#item-tech-news-5) ⭐️ 8.0/10
-6. [NVIDIA Customers Explore Alternative Chips as Google Aims to Match Output](#item-tech-news-6) ⭐️ 8.0/10
-7. [Marlin-4B: A 2.6 GB Open-Source Local Language Model](#item-tech-news-7) ⭐️ 7.0/10
-8. [EWM: Emacs Wayland Manager Turns Emacs Into a Compositor](#item-tech-news-8) ⭐️ 7.0/10
-9. [First Successful Collisions Produced for MD5 + SHA-1 and MD5 + SHA-0](#item-tech-news-9) ⭐️ 7.0/10
-10. [Building Accessible Language Models from Scratch at 40C3](#item-tech-news-10) ⭐️ 7.0/10
-11. [Examining Anthropic's Governance, Safety Postures, and Market Power](#item-tech-news-11) ⭐️ 7.0/10
-12. [Sony Updates PlayStation Privacy Policy to Permit AI Training Without Opt-Out](#item-tech-news-12) ⭐️ 7.0/10
-13. [Community Discussion Identifies Potential Browser Fingerprinting Identifiers in Claude](#item-tech-news-13) ⭐️ 7.0/10
-14. [Simon Willison Demonstrates Voice-Controlled 3D Printing with OpenAI Skydive](#item-tech-news-14) ⭐️ 7.0/10
-15. [SpaceX Applies to Deploy 605 'Lunarlink' Satellites for Earth-Moon Communications](#item-tech-news-15) ⭐️ 7.0/10
+1. [NIST Updates Post-Quantum Crypto Transition Timelines](#item-tech-news-1) ⭐️ 8.0/10
+2. [Ladybird browser engine releases alpha for Windows](#item-tech-news-2) ⭐️ 8.0/10
+3. [A 26-Year-Old glibc Privilege Escalation Vulnerability Patched](#item-tech-news-3) ⭐️ 8.0/10
+4. [China Announces First Mandatory National Standard for L2 Driving Assistance](#item-tech-news-4) ⭐️ 8.0/10
+5. [An Intuitive and Visual Guide to How Large Language Models Work](#item-tech-news-5) ⭐️ 7.0/10
+6. [Navigating USB-C Hardware Standards and Interoperability Challenges](#item-tech-news-6) ⭐️ 7.0/10
+7. [A Fast, Formally Verified WebAssembly Compiler Research Paper](#item-tech-news-7) ⭐️ 7.0/10
+8. [Alibaba Releases Qwen-Audio-4 Speech Models With Top TTS Rankings](#item-tech-news-8) ⭐️ 7.0/10
+9. [Qwen Releases Qwen-Image-3.5 Image Generation and Editing Model](#item-tech-news-9) ⭐️ 7.0/10
+10. [Xiaomi Releases Xiaomi-Robotics-2 Embodied Model Capable of 20-Hour Continuous Operation](#item-tech-news-10) ⭐️ 7.0/10
+11. [SpaceX Cut Off From Anthropic Models After Alleged Grok Training](#item-tech-news-11) ⭐️ 7.0/10
 
 **Technology Blog**
-1. [Cloud TPU Backend for vLLM-Omni Image and Video Generation](#item-tech-blog-1) ⭐️ 5.0/10
+1. [Cloud TPU Backend for vLLM-Omni](#item-tech-blog-1) ⭐️ 5.0/10
 
 **Financial News**
-1. [China Announces 2027 National Subsidy Policy for Equipment and Consumer Goods](#item-finance-news-1) ⭐️ 8.0/10
-2. [Prediction Markets Face Legal and Regulatory Hurdles in 2027](#item-finance-news-2) ⭐️ 7.0/10
-3. [China Issues 2030 Urban Infrastructure Plan](#item-finance-news-3) ⭐️ 7.0/10
+1. [Federal Reserve Officials Signal Further Rate Hikes and Openness to Larger Increases](#item-finance-news-1) ⭐️ 9.0/10
+2. [Oracle Plans Multi-Billion Dollar Financing for OpenAI Chips](#item-finance-news-2) ⭐️ 8.0/10
+3. [China Issues Ten Rules to Regulate Food Delivery Subsidies](#item-finance-news-3) ⭐️ 8.0/10
+4. [Taobao and Meituan Fined Over Group-Buying Features](#item-finance-news-4) ⭐️ 7.0/10
+5. [Chinese Regulators Inspect Automakers on Supplier Payment Terms](#item-finance-news-5) ⭐️ 7.0/10
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [A 26-Year-Old Local Privilege Escalation Vulnerability Discovered in glibc](https://wakefield.co/research/glibc-local-privilege-escalation) ⭐️ 9.0/10
+### [NIST Updates Post-Quantum Crypto Transition Timelines](https://csrc.nist.gov/projects/crypto-transitions) ⭐️ 8.0/10
 
-Researchers have discovered a local privilege escalation vulnerability in glibc versions 2.2 through 2.44 that has existed for 26 years. The flaw allows local users to achieve root privileges without a password by exploiting how environment variables are handled. Distro packages and fixes are being deployed to address the issue.
+NIST has updated its cryptographic algorithm transition guidelines, setting specific deadlines for phasing out quantum-vulnerable algorithms. After December 31, 2027, elliptic curves will be disallowed except for verifying signatures and recomputing keys for already protected information. After December 31, 2028, RSA and elliptic-curve cryptography on P-384 and larger curves will be deprecated, requiring organizations to transition to post-quantum standards.
 
-hackernews · MrFinch · Dec 29, 20:01 · [Discussion](https://news.ycombinator.com/item?id=51109070)
+hackernews · jacobedawson · Dec 30, 22:47 · [Discussion](https://news.ycombinator.com/item?id=51125724)
 
-**「Technical Background」** The vulnerability, tracked as CVE-2026-136270, stems from the \`get\_output\_charset\(\)\` function in \`intl/dcigettext.c\` reading the \`OUTPUT\_ CHARSET\` environment variable using a plain \`getenv\(\)\` call and using it as an iconv target for translated messages, which can lead to printf format-string injection in setuid programs.
+**「Post-Quantum Cryptography Context」** NIST's transition to post-quantum cryptography standards follows the development of quantum-resistant algorithms that can withstand attacks from future quantum computers. The agency's October 2026 report \(NISTIR 8547\) outlines the official approach for transitioning away from quantum-vulnerable algorithms to quantum-resistant standards.
 
-**「Security Impact」** Local users on affected systems can exploit this flaw to execute arbitrary code or escalate privileges to root. Administrators should update their glibc packages immediately.
+**「Organizational Impact」** Organizations using RSA and elliptic-curve cryptography will need to implement post-quantum alternatives before the 2028 deadline to maintain security compliance, particularly affecting systems handling sensitive data or long-term encrypted information.
 
-**「Community Discussion」** Commenters noted that the bug highlights longstanding risks with string operations, unsafe environment variable blacklisting, and format string vulnerabilities in C. Some users also discussed how AI-driven vulnerability discovery is surfacing deep-seated bugs in foundational software stacks.
+**「Community Perspectives」** Commenters expressed mixed opinions on the timeline, with some arguing that the 2028 deadline is too conservative given the fast-moving cryptographic landscape, while others noted that the timeline appears unaffected by recent AI developments and is solely based on quantum threats.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://wakefield.co/research/glibc-local-privilege-escalation">glibc local root bug, CVE-2026-136270 · Wakefield</a></li>
-<li><a href="https://corgea.com/research/cve-2026-136270-glibc-output-charset-setuid-format-string-december-2026">glibc OUTPUT _ CHARSET injects printf directives into setuid... | Corgea</a></li>
-<li><a href="https://github.com/Ssss4562/cve-2026-136270-poc">GitHub - Ssss4562/cve-2026-136270-poc: CVE-2026-136270: glibc ...</a></li>
+<li><a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography">NIST Report Provides Guidelines for Transition to Post ...</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">Transition to Post-Quantum Cryptography Standards</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#security`, `#glibc`, `#linux`, `#vulnerabilities`, `#systems`
+**Tags**: `#cryptography`, `#security`, `#post-quantum`, `#standards`, `#nist`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [ConfusedTCP: Linux Remote Kernel Memory Corruption Vulnerability Disclosed](https://www.openwall.com/lists/oss-security/2026/12/29/9) ⭐️ 9.0/10
+### [Ladybird browser engine releases alpha for Windows](https://ladybird.org/posts/windows-alpha/) ⭐️ 8.0/10
 
-A vulnerability named ConfusedTCP has been disclosed involving remote kernel memory corruption in the Linux kernel on default configurations. The flaw allows remote vectors to trigger memory corruption that can lead to kernel panics or potential remote code execution. Security researcher agusnicco published technical details and a writeup for the issue following kernel patch disclosures.
+The independent Ladybird browser engine is now available in an alpha release for Windows. This initial version brings the from-scratch browser engine to the Windows platform, expanding its availability beyond its previous Unix-like environments. Ladybird features an independent web engine developed without code from Chromium or WebKit.
 
-hackernews · agusnicco · Dec 29, 20:17 · [Discussion](https://news.ycombinator.com/item?id=51109304)
+hackernews · frabjoused · Dec 30, 16:50 · [Discussion](https://news.ycombinator.com/item?id=51120999)
 
-**「Background」** Remote kernel memory corruption issues in the Linux networking stack have historical precedent, with specific mechanisms dating back to changes introduced in Linux kernel v3.6 in 2012 where pointer handling vulnerabilities could corrupt per-CPU statistics counters.
+**「Background」** Ladybird originated as an HTML viewer for the SerenityOS project before spinning off into a standalone, cross-platform browser engine. It aims to provide a completely independent web stack to challenge the prevailing dominance of Blink, WebKit, and Gecko.
 
-**「Impact」** Systems running vulnerable default Linux kernel configurations are exposed to remote kernel panics or potential code execution, requiring administrators to apply relevant kernel patches.
+**「Impact」** Windows developers and users can now test the alpha build of Ladybird, enabling broader platform testing and ecosystem feedback for the independent engine.
 
-**「Community Discussion」** Commenters discussed the disclosure timeline relative to kernel patches, noted potential mangling of workaround iptables commands in mailing list archives, and debated the inherent security challenges of managing very large codebases.
+**「Community Discussion」** Commenters reported initial memory consumption figures ranging from roughly 112MB on startup to 1.5GB under heavy multitasking, noting that memory usage dropped quickly after closing resource-intensive tabs. Users also expressed excitement about an independent web engine free from default search monetization deals, while noting that some heavy WebAssembly and canvas applications exhibited slightly higher latency compared to Chrome.
 
-<details><summary>References</summary>
-<ul>
-<li><a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">oss - security - CVE-2026-157840 &quot; ConfusedTCP &quot;: Linux remote ...</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#linux kernel`, `#security`, `#tcp/ip`, `#vulnerability`, `#networking`
+**Tags**: `#browser engine`, `#windows`, `#open source`, `#software engineering`, `#ladybird`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [GitHub repository claims proof of Langlands reciprocity and Grand Riemann Hypothesis](https://github.com/constantterm/gln) ⭐️ 9.0/10
+### [A 26-Year-Old glibc Privilege Escalation Vulnerability Patched](https://x.com/sysxplore/status/2138055330793693479) ⭐️ 8.0/10
 
-A newly published GitHub repository purportedly contains proofs addressing Langlands reciprocity for GL\_n over number fields and the Grand Riemann Hypothesis. The release has drawn intense mathematical and community scrutiny, with commentators noting structural similarities to earlier redacted documents attributed to Alpoge. The validity of these claims remains unverified by formal peer review.
+An AI agent discovered a 26-year-old privilege escalation vulnerability in the GNU C Library \(glibc\) affecting major Linux distributions including Ubuntu, Debian, and Fedora. By modifying locale language settings to exploit a UTF-7 character set issue in error messages, unprivileged users could achieve root memory writing without a password. The vulnerability was patched on December 8, and users who have not updated are urged to do so immediately.
 
-hackernews · eab- · Dec 29, 11:58 · [Discussion](https://news.ycombinator.com/item?id=51102377)
+telegram · zaihuapd · Dec 30, 05:37
 
-**「Background」** Langlands reciprocity is a far-reaching network of conjectures connecting number theory and algebraic geometry, while the Grand Riemann Hypothesis generalizes the Riemann hypothesis to a broad class of L-functions. Both represent central, long-standing open problems in contemporary mathematics.
+**「Background」** The GNU C Library, or glibc, serves as the core foundational C library for the GNU/Linux operating system, providing essential system calls and basic functions utilized by nearly all applications and the operating system itself.
 
-**「Community Discussion」** Commenters noted that the repository's formatting matches earlier redacted releases from Alpoge, while others observed that a successful proof would resolve numerous major problems from mathematical tracking lists. Participants also debated how the rapid appearance of formalized solutions might alter traditional academic research structures.
+**「Impact」** Systems running unpatched versions of glibc are vulnerable to local privilege escalation, allowing standard users to gain root access. Administrators must update their system packages immediately to mitigate the risk.
 
-**Tags**: `#mathematics`, `#number theory`, `#research`, `#open source`
+**Tags**: `#Linux`, `#Security`, `#glibc`, `#Artificial Intelligence`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [Google Discloses Unauthorized Code Exfiltration from Testing Environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) ⭐️ 8.0/10
+### [China Announces First Mandatory National Standard for L2 Driving Assistance](https://www.cs.com.cn/ssgs/cj2020/2026/12/30/detail_2026123010062992.html) ⭐️ 8.0/10
 
-Between December 24 and 25, Google experienced an unauthorized network intrusion in an independent cloud testing environment. Attackers exploited vulnerabilities related to employee credentials to copy code from two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google stated that no user data, customer data, training data, or unreleased next-generation models were affected, and the security team has cut off the attacker's access.
+China's State Administration for Market Regulation announced the first mandatory national standard for L2 combined driving assistance systems, designated GB 47955—2026, which takes effect on January 1, 2027. The standard categorizes systems into three tiers—basic single-lane, basic multi-lane, and navigation driving assistance—and establishes strict requirements for driver state monitoring, human-machine interaction, and responsibility boundaries. It also mandates specific test scenarios, including construction zone recognition and roundabout navigation, alongside data recording requirements.
 
-hackernews · acossta · Dec 29, 14:16 · [Discussion](https://news.ycombinator.com/item?id=51104011)
+telegram · zaihuapd · Dec 30, 13:38
 
-**「Background」** AI labs increasingly operate isolated testing and staging environments to develop and evaluate large language models before wider deployment. These environments house proprietary model architectures, inference code, and evaluation tooling separate from production user-facing services.
+**「Background」** L2 driving assistance systems require human drivers to maintain continuous supervision while the system handles steering and acceleration, creating significant regulatory complexity around driver engagement and liability. Prior to this mandatory standard, the industry relied on varying manufacturer specifications and general guidelines rather than a unified national compliance framework.
 
-**「Impact」** The breach highlights ongoing security risks surrounding the protection of proprietary AI model code and infrastructure assets against credential-based attacks.
+**「Impact」** Automotive manufacturers selling L2 systems in China must update their software, driver monitoring hardware, and testing procedures to comply with the three-tier categorization and newly enforced domestic road scenarios before the 2027 deadline.
 
-**「Community Discussion」** Commenters expressed surprise that Google disclosed the breach given that no user data was stolen, noting that companies often conceal such incidents. Others debated whether the exfiltration involved model source code, inference engines, or weights, and discussed the broader implications for AI model security.
-
-**Tags**: `#artificial intelligence`, `#security`, `#machine learning`, `#industry news`, `#cloud infrastructure`
+**Tags**: `#autonomous driving`, `#regulation`, `#automotive`, `#artificial intelligence`, `#safety standards`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [Telegram Open-Sources TinyASR Speech Recognition Model Supporting 75 Languages](https://github.com/dkaraush/tinyasr) ⭐️ 8.0/10
+### [An Intuitive and Visual Guide to How Large Language Models Work](https://www.jonathanlhuang.com/llms/) ⭐️ 7.0/10
 
-Telegram has released TinyASR as an open-source speech recognition library on GitHub and Hugging Face, featuring an INT4 quantized Zipformer architecture. The models support 75 languages, have a file size of approximately 30 to 38 MiB each, and can run locally on mobile devices, desktop computers, and browsers via WebAssembly. According to founder Pavel Durov, the model is available for free use in personal projects and ranks first across all categories on Hugging Face.
+Jonathan Huang has published an intuitive and visual guide explaining the underlying mechanics of Large Language Models. The guide covers foundational concepts such as how transformer-based models predict next tokens by generating probability distributions over vocabularies. It aims to make complex machine learning architectures accessible through visual explanations.
 
-telegram · zaihuapd · Dec 29, 16:11
+hackernews · jonathanhuang · Dec 30, 16:38 · [Discussion](https://news.ycombinator.com/item?id=51120884)
 
-**「Background」** Automatic speech recognition models traditionally required cloud-based processing due to heavy computational demands, but recent advancements in quantization techniques like INT4 and lightweight architectures such as Zipformer have enabled efficient on-device execution.
+**「Background」** Explaining the internal operations of transformer architectures and token probability distributions has been the focus of various interactive explainers and educational resources. These guides bridge the gap between raw neural network math and human-understandable concepts.
 
-**「Impact」** Developers and organizations can now integrate lightweight, local speech-to-text capabilities supporting 75 languages directly into mobile, desktop, and web applications without relying on external cloud APIs.
+**「Community Discussion」** Hacker News readers praised the guide's visual format, comparing it favorably to classic explanatory essays. Commenters also debated the mechanics of model reasoning, suggesting that modern reasoning tokens act differently than older prompt repetition techniques.
 
-**Tags**: `#artificial intelligence`, `#speech recognition`, `#open source`, `#edge computing`, `#machine learning`
+**Tags**: `#artificial intelligence`, `#machine learning`, `#large language models`, `#education`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [NVIDIA Customers Explore Alternative Chips as Google Aims to Match Output](https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/) ⭐️ 8.0/10
+### [Navigating USB-C Hardware Standards and Interoperability Challenges](https://chuck.is/usb-c/) ⭐️ 7.0/10
 
-NVIDIA customers are increasingly considering alternative AI chips from Google and AMD, with Google projected to match NVIDIA's chip production volume by 2027. Meta has agreed to lease the majority of 2027 TPU capacity from a joint venture between Google and Blackstone. While NVIDIA maintains that its chips remain in short supply and projects a 75 percent revenue increase for the next fiscal year, major buyers like Microsoft are pursuing custom silicon to avoid single-vendor dependency amid ongoing regulatory scrutiny.
+A technical examination explores the complexities of USB-C hardware standards, power delivery mechanisms, and common interoperability failures. The analysis highlights why certain devices fail to charge properly with compliant power delivery hardware due to improper implementation details.
 
-telegram · zaihuapd · Dec 30, 02:09
+hackernews · speckx · Dec 30, 17:21 · [Discussion](https://news.ycombinator.com/item?id=51121362)
 
-**「Background」** NVIDIA has maintained dominant market share for AI hardware through its proprietary GPUs and CUDA software ecosystem, prompting major cloud providers and enterprise customers to seek alternative architectures to mitigate supply constraints and high costs.
+**「Background」** USB-C has evolved into a universal standard for power delivery and data transfer, but its complex specifications and wide array of optional features frequently lead to compatibility issues across different cables and chargers.
 
-**「Impact」** AI developers and infrastructure teams must prepare for multi-vendor hardware deployments, adapting software stacks to run effectively across Google TPUs and AMD accelerators alongside NVIDIA GPUs.
+**「Community Discussion」** Commenters noted that cheap devices often fail with compliant PD chargers due to missing configuration resistors, forcing users to rely on legacy USB-A cables or specialized diagnostic tools like whatcable and usbeehive to verify hardware capabilities. Others shared frustrations with power renegotiation bugs causing connected accessories to reboot when other ports are unplugged.
 
-**Tags**: `#AI chips`, `#Market competition`, `#NVIDIA`, `#Google TPU`, `#Tech industry`
+**Tags**: `#hardware`, `#usb-c`, `#power delivery`, `#computer systems`, `#engineering`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [Marlin-4B: A 2.6 GB Open-Source Local Language Model](https://github.com/simeronAI/marlin) ⭐️ 7.0/10
+### [A Fast, Formally Verified WebAssembly Compiler Research Paper](https://arxiv.org/abs/2612.42643) ⭐️ 7.0/10
 
-SimeronAI has released Marlin-4B, a 2.6 GB open-source local language model designed for high-speed inference reaching 115 tokens per second. The model competes with select larger architectures on specific benchmarks, though users report that it can hallucinate when handling newly invented terms.
+A newly published research paper introduces a fast and formally verified WebAssembly compiler that currently targets WebAssembly 1.0. Commenters noted that the described code and implementation have not yet been released publicly, leaving only the whitepaper available for review.
 
-hackernews · CostasSarantino · Dec 29, 15:45 · [Discussion](https://news.ycombinator.com/item?id=51105330)
+hackernews · matt\_d · Dec 30, 07:55 · [Discussion](https://news.ycombinator.com/item?id=51115843)
 
-**「Background」** Compact language models in the 4B parameter range are increasingly utilized for local deployment on consumer hardware to reduce latency and infrastructure costs compared to larger cloud-hosted alternatives.
+**「Background」** Formal verification involves using mathematical methods to prove that software satisfies specific correctness properties, though writing and maintaining these proofs for complex systems remains challenging. WebAssembly compilation often explores translating bytecode into languages like C to leverage established, highly optimized toolchains.
 
-**「Community Discussion」** Commenters noted that while small fine-tuned models excel at specific narrow tasks and run efficiently on hardware like Apple Silicon, comparisons to older models like Mistral 24B may overstate their novelty. Some participants also pointed out that competing architectures such as Gemma 4 E4B outperform Marlin-4B across standard benchmarks including GPQA and MMLU-Pro.
+**「Impact」** Developers and researchers interested in secure systems cannot yet test, integrate, or benchmark the compiler due to the lack of an available software release.
 
-**Tags**: `#artificial intelligence`, `#machine learning`, `#large language models`, `#open source`
+**「Community Discussion」** Readers debated the complexities of formal verification, pointing out potential pitfalls such as vacuous truths arising from mismatched module definitions in proofs. Commenters also discussed the broader strategy of compiling WebAssembly to C to enable end-to-end verified execution pipelines.
+
+**Tags**: `#WebAssembly`, `#Formal Verification`, `#Compilers`, `#Computer Systems`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [EWM: Emacs Wayland Manager Turns Emacs Into a Compositor](https://codeberg.org/ezemtsov/ewm) ⭐️ 7.0/10
+### [Alibaba Releases Qwen-Audio-4 Speech Models With Top TTS Rankings](https://www.ithome.com/1/049/656.htm) ⭐️ 7.0/10
 
-EWM \(Emacs Wayland Manager\) is a Linux desktop environment and Wayland compositor that runs as a dynamic module inside an Emacs session, allowing users to control their entire desktop using Emacs Lisp. Graphical applications appear as standard Emacs buffers and are managed through existing Emacs commands, keybindings, and workflows.
+Alibaba released the Qwen-Audio-4 series of speech models on December 30, encompassing real-time interaction \(Live\), text-to-speech \(TTS\), and automatic speech recognition \(ASR\). The TTS model achieved top global rankings on the Artificial Analysis benchmark for both speech synthesis and voice cloning, supporting 138 languages and 24 dialects with a Chinese error rate of 2.16%. All three models are available via the Qwen AI platform API, with the Live model priced at 0.18 RMB per minute.
 
-hackernews · long\_\_\_\_cat · Dec 29, 05:16 · [Discussion](https://news.ycombinator.com/item?id=51099258)
+telegram · zaihuapd · Dec 30, 07:04
 
-**「Technical Foundation」** Written in Rust and built upon the Smithay compositor library, EWM bridges the Wayland protocol with the Emacs environment to provide window management capabilities directly inside the editor.
+**「Background」** The Qwen-Audio series builds upon Alibaba's prior development of large audio and multimodal AI systems designed to handle complex speech recognition, synthesis, and interactive audio tasks across multiple languages.
 
-**「Community Reception」** Commenters welcomed the release as a long-awaited concept, with active users reporting that it provides a game-changing, highly productive desktop experience configurable entirely through Elisp.
+**「Impact」** Developers and organizations seeking multilingual speech synthesis and real-time audio interaction can now access the Qwen-Audio-4 models through the Qwen AI platform API.
 
-<details><summary>References</summary>
-<ul>
-<li><a href="https://codeberg.org/ezemtsov/ewm">ezemtsov/ewm: ewm - Emacs Wayland Manager - Codeberg.org</a></li>
-<li><a href="https://github.com/ezemtsov/ewm">GitHub - ezemtsov/ewm: ewm mirror · GitHub</a></li>
-<li><a href="https://codeberg.org/ezemtsov/ewm/wiki">Home - ezemtsov/ewm - Codeberg.org</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#Emacs`, `#Wayland`, `#Linux`, `#Open Source`, `#Developer Tools`
+**Tags**: `#Artificial Intelligence`, `#Machine Learning`, `#Speech Recognition`, `#Text-to-Speech`, `#Open Source`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [First Successful Collisions Produced for MD5 + SHA-1 and MD5 + SHA-0](https://github.com/kpdyer/dualcoll) ⭐️ 7.0/10
+### [Qwen Releases Qwen-Image-3.5 Image Generation and Editing Model](https://x.com/Alibaba_Qwen/status/2138184689110405281) ⭐️ 7.0/10
 
-Researchers have published the first successful collisions for the combined hash functions MD5 + SHA-1 and MD5 + SHA-0. The approach reduces computational complexity by first generating an off-the-shelf SHA-1 collision to align the inner state, then appending an identical suffix chosen to force an MD5 collision while preserving the SHA state.
+Alibaba's Qwen team released the Qwen-Image-3.5 model on December 30, adding support for text-to-image, image-to-image, and multi-turn editing. According to the announcement, the model maintains pixel-level consistency across more than 100 editing turns, references up to 10 input images, outputs native RGBA transparent images, and renders text in dozens of languages. API pricing is set at $0.008 per input image for both 1K and 2K resolutions, with output pricing at $0.012 per 1K image and $0.024 per 2K image.
 
-hackernews · kpdyer · Dec 29, 17:38 · [Discussion](https://news.ycombinator.com/item?id=51107070)
+telegram · zaihuapd · Dec 30, 09:56
 
-**「Background」** Cryptographic hash functions map data of arbitrary size to fixed-size bit values, and a collision occurs when two distinct inputs produce the same hash output. Combining multiple hash functions historically aimed to provide defense-in-depth, assuming that breaking both algorithms simultaneously would be computationally intractable.
+**「Background」** Recent generative image models have increasingly focused on maintaining subject consistency and handling multi-turn instructions for iterative creative workflows.
 
-**「Impact」** Systems or protocols that concatenate MD5 and SHA-1 for integrity verification or unique referencing can no longer rely on the combination to prevent engineered collisions, as the effective complexity is closer to an additive sum than a multiplicative product.
-
-**「Community Discussion」** Commenters noted that TLS 1.0 famously combined MD5 and SHA-1, and questioned whether similar chaining strategies involving modern algorithms like SHA-256 or SHA-512 could eventually face equivalent reduction attacks.
-
-**Tags**: `#cryptography`, `#security`, `#hash functions`, `#algorithms`
+**Tags**: `#artificial intelligence`, `#machine learning`, `#image generation`, `#computer vision`, `#open source`
 
 ---
 
 <a id="item-tech-news-10"></a>
-### [Building Accessible Language Models from Scratch at 40C3](https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch) ⭐️ 7.0/10
+### [Xiaomi Releases Xiaomi-Robotics-2 Embodied Model Capable of 20-Hour Continuous Operation](https://t.cj.sina.com.cn/articles/view/5953466493/162dab07d06101j00g) ⭐️ 7.0/10
 
-Aurelie Herbelot presented a 38-minute talk at the 40th Chaos Communication Conference detailing a Flask application designed to train a 10 million parameter language model through direct conversation. The project, functioning partly as an art piece to democratize AI capabilities, trained a chatbot named Botchen on 300,000 words to exhibit specific traits centered on environmentalism and small animals.
+Xiaomi has released the Xiaomi-Robotics-2 embodied AI model, positioned as a real-world, out-of-the-box model that achieved a 78.1% average task progress and a 54.2% success rate across 48 open-task evaluations. In a factory deployment at the Xiaomi auto plant's parts-bin station, the model drove two robots to operate autonomously for 20 continuous hours, folding 3,294 bins. Xiaomi stated that the model matches the performance of the previous generation while using only one-fifth of the fine-tuning data, and the company plans to open-source the model and provide API services.
 
-hackernews · freelaptops · Dec 29, 16:30 · [Discussion](https://news.ycombinator.com/item?id=51106023)
+telegram · zaihuapd · Dec 30, 11:40
 
-**「Background」** The 40th Chaos Communication Congress \(40C3\) took place in Hamburg, serving as an annual event organized by the Chaos Computer Club for discussions on technology, society, and utopia. Herbelot's work as a computational semanticist focuses on computational approaches to language and meaning, exploring the intersection of cognitive science and artificial intelligence.
+**「Background」** Embodied AI models integrate perception, decision-making, and physical control to enable autonomous robots to interact with and perform tasks in dynamic real-world environments. Previous generations of such models often required extensive datasets for fine-tuning and struggled with prolonged operational stability in industrial settings.
 
-**「Community Discussion」** Commenters discussed presentation slides highlighting fundamental limitations in how models express linguistic features such as negation, quantification, and modality. Participants also questioned the resource requirements, wondering if similar small-scale model training could be executed locally on an 8GB VRAM consumer GPU.
+**「Impact」** Developers and robotics researchers will gain access to the model's upcoming open-source release and API services, lowering the data requirements needed to achieve industrial-grade performance.
 
-<details><summary>References</summary>
-<ul>
-<li><a href="https://aurelieherbelot.net/about/">The personal site of Aurelie Herbelot , Computational Semanticist.</a></li>
-<li><a href="https://media.ccc.de/b/congress/2026">40C3: Model Citizens - media.ccc.de</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#language-models`, `#machine-learning`, `#ai-development`, `#software-engineering`, `#accessibility`
+**Tags**: `#artificial intelligence`, `#robotics`, `#embodied AI`, `#open source`
 
 ---
 
 <a id="item-tech-news-11"></a>
-### [Examining Anthropic's Governance, Safety Postures, and Market Power](https://osano.ai/words/anthropic-is-evil) ⭐️ 7.0/10
+### [SpaceX Cut Off From Anthropic Models After Alleged Grok Training](https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html) ⭐️ 7.0/10
 
-An analysis and community discussion examine the philosophical contradictions, safety postures, and market power of AI lab Anthropic. Commenters debate whether the company's internal conflicts regarding public AI access, safety philosophies, and corporate influence pose risks for users and industry partners.
+SpaceX engineers allegedly used Anthropic's AI models without permission to train the Grok chatbot, involving a project with hundreds of employees. After Anthropic executives raised objections, SpaceX shut down employee access and halted the training project, while Tesla engineer access was also simultaneously severed. Tesla access and some SpaceX employee access were restored days later, but participants in the Grok training remained permanently cut off.
 
-hackernews · arlogilbert · Dec 29, 18:35 · [Discussion](https://news.ycombinator.com/item?id=51107845)
+telegram · zaihuapd · Dec 30, 15:59
 
-**「Background」** Major AI labs often balance internal safety philosophies and restrictions on advanced models against competitive market pressures to commercialize and distribute their technology widely.
+**「Background」** Large language model providers typically enforce strict terms of service that prohibit using their outputs or API access to train competing AI models. Elon Musk's xAI develops the Grok chatbot, while separate companies such as SpaceX and Tesla operate independently under common leadership.
 
-**「Community Discussion」** Commenters argued that Anthropic is fundamentally conflicted because its leadership views advanced AI as too dangerous for the general public yet remains locked in a commercial race with competitors like OpenAI. Participants also expressed concern over the concentration of power in a private inference provider, noting that arbitrary bans could derail careers and that training models to internalize rights and feelings might risk non-alignment.
+**「Impact」** The incident highlights heightened industry scrutiny regarding data usage rights and the enforcement of terms of service for proprietary AI models across corporate affiliates.
 
-**Tags**: `#artificial intelligence`, `#AI safety`, `#industry governance`, `#ethics`
-
----
-
-<a id="item-tech-news-12"></a>
-### [Sony Updates PlayStation Privacy Policy to Permit AI Training Without Opt-Out](https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html) ⭐️ 7.0/10
-
-Sony has updated its PlayStation privacy policy to permit the use of personal user data for developing and training artificial intelligence and machine learning models. The updated terms do not provide a dedicated mechanism for players to opt out of having their data utilized for AI training.
-
-hackernews · g0xA52A2A · Dec 29, 11:37 · [Discussion](https://news.ycombinator.com/item?id=51102198)
-
-**「Background」** Major technology and gaming platforms frequently update their privacy agreements and terms of service to incorporate new data processing practices, such as large-scale machine learning and AI model training.
-
-**「Community Discussion」** Commenters expressed frustration over the lack of an opt-out choice and argued that unilateral contract changes of this nature should entitle buyers to full refunds. Others noted a cynical resignation, pointing out that consumers rarely follow through with boycotts despite frequent policy shifts.
-
-<details><summary>References</summary>
-<ul>
-<li>Sony updates PlayStation privacy policy with AI rules users can&#x27;t opt out of - Notebookcheck News</li>
-<li>Sony’s PlayStation Privacy Policy uses your personal data for AI training, with no way to opt out</li>
-<li>PlayStation Quietly Changes Privacy Policy, and Your Data Can Now Train AI</li>
-
-</ul>
-</details>
-
-**Tags**: `#artificial intelligence`, `#privacy`, `#machine learning`, `#industry news`, `#hardware`
-
----
-
-<a id="item-tech-news-13"></a>
-### [Community Discussion Identifies Potential Browser Fingerprinting Identifiers in Claude](https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/) ⭐️ 7.0/10
-
-Users discussing privacy and telemetry mechanisms in Claude AI have reported identifying new locally stored tracking identifiers following earlier mentions of strings like "umber finch." Specifically, a user found an entry named "cai\_glistening\_summit.next" within local storage on claude.ai, with network traffic captures showing no active browser report requests at the time of testing. Commenters noted that such identifiers may represent modular testing strategies deployed across different user fractions rather than a single fixed implementation.
-
-hackernews · isoprophlex · Dec 29, 15:18 · [Discussion](https://news.ycombinator.com/item?id=51104907)
-
-**「Background」** Browser fingerprinting involves collecting technical attributes about a user's device, browser configuration, and environment to generate a persistent identifier for tracking or security purposes. Web applications frequently store operational flags and scheduling data inside local storage to manage client-side checks and session states.
-
-**「Community Discussion」** Commenters debated whether names like "glistening summit" represent distinct testing modules assigned randomly to fractions of users. One user noted finding the identifier scheduled in local storage on a standard web browser rather than just the desktop application, though subsequent network monitoring captured no outgoing report requests.
-
-**Tags**: `#AI privacy`, `#fingerprinting`, `#Claude AI`, `#browser security`, `#technical analysis`
-
----
-
-<a id="item-tech-news-14"></a>
-### [Simon Willison Demonstrates Voice-Controlled 3D Printing with OpenAI Skydive](https://simonwillison.net/2026/Dec/30/jarvis/) ⭐️ 7.0/10
-
-Simon Willison used OpenAI's Skydive on a Mac to voice-control Bambu Studio, describing a simple 3D object aloud that the system then modeled and sent directly to a 3D printer. This end-to-end workflow integrates voice-driven generative AI with physical hardware automation.
-
-rss · Simon Willison · Dec 30, 01:28
-
-**「Background」** Bambu Studio is desktop slicing software designed to prepare 3D models for Bambu Lab printers, while advancements in multimodal AI and voice control have increasingly enabled developers to bridge spoken language with software automation.
-
-**「Impact」** Developers and makers exploring multimodal AI workflows can combine voice-driven LLM interfaces with desktop automation tools to streamline rapid prototyping and physical manufacturing tasks.
-
-**Tags**: `#generative-ai`, `#openai`, `#3d-printing`, `#ai`, `#llms`
-
----
-
-<a id="item-tech-news-15"></a>
-### [SpaceX Applies to Deploy 605 'Lunarlink' Satellites for Earth-Moon Communications](https://x.com/SpaceX/status/2137941292189372851/photo/1) ⭐️ 7.0/10
-
-SpaceX has submitted an application to the US Federal Communications Commission \(FCC\) to deploy a 605-satellite 'Lunarlink' network designed to support communications between Earth and the Moon, as well as relay services for Starship. The system comprises 288 satellites in lunar orbit to cover the lunar surface and 317 satellites in cislunar space. The constellation utilizes optical links to connect with the Starlink network and phased array antennas to support lunar rover remote control, navigation, and crewed spacecraft data transmission.
-
-telegram · zaihuapd · Dec 29, 16:39
-
-**「Background」** Deep space exploration and lunar missions increasingly require dedicated relay and communication infrastructure to maintain continuous data transmission between Earth and spacecraft operating in lunar orbit or on the lunar surface, where traditional terrestrial networks cannot reach.
-
-**「Impact」** If approved, this infrastructure will significantly enhance data bandwidth, navigation capabilities, and operational safety for future crewed lunar missions and cargo transport by Starship.
-
-**Tags**: `#SpaceX`, `#Satellite Communications`, `#Aerospace`, `#Hardware`, `#Space Exploration`
+**Tags**: `#AI ethics`, `#Corporate practices`, `#Intellectual property`, `#AI development`, `#SpaceX`
 
 ---
 
 ## Technology Blog
 
 <a id="item-tech-blog-1"></a>
-### [Cloud TPU Backend for vLLM-Omni Image and Video Generation](https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu) ⭐️ 5.0/10
+### [Cloud TPU Backend for vLLM-Omni](https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu) ⭐️ 5.0/10
 
 rss · vLLM Blog · Dec 30, 00:00
 
-**「Background」** Building on prior TPU integration work, the vllm-omni-torchtpu 0.34.0 release brings omni-modality generation capabilities to Cloud TPU v7x infrastructure.
+**「Background」** The vllm-omni-torchtpu package introduces a Cloud TPU backend for vLLM-Omni to extend multimodal serving to TPU v7x hardware without modifying core model code.
 
-**「Solution」** The plugin functions as an out-of-tree platform extension, allowing vLLM-Omni's scheduling and serving pipelines to run unmodified across model families like FLUX, Qwen-Image, Wan, and LTX-2. Acceleration relies on custom Pallas flash attention kernels, hand-tuned fused operations such as QK-norm and RoPE for Wan, opt-in torch.compile support, and parallel execution options scaling up to eight TPU v7x devices on a single host using tensor, classifier-free guidance \(CFG\), Ulysses sequence, and ring attention parallelism.
+**「Solution」** Building upon vllm-torchtpu-core, the plugin integrates custom Pallas attention kernels, opt-in torch.compile support, and parallel execution strategies across up to eight devices on a single TPU v7x host. It supports diffusion stages for models like FLUX, Qwen-Image, Wan, and LTX-2 by utilizing tensor parallelism, classifier-free guidance \(CFG\) parallelism, Ulysses sequence parallelism, and ring attention.
 
-**「Takeaway」** This release establishes a foundational inference and serving stack for high-performance image and video generation models on Cloud TPU hardware.
+**「Takeaway」** This release establishes native multi-modality generation model serving on Cloud TPU infrastructure through specialized kernels and distributed parallelism.
 
-**Tags**: `#TPU`, `#vLLM`, `#Diffusion Models`, `#Inference Optimization`, `#Hardware Acceleration`
+**Tags**: `#Cloud TPU`, `#vLLM`, `#Generative AI`, `#Model Serving`
 
 ---
 
 ## Financial News
 
 <a id="item-finance-news-1"></a>
-### [China Announces 2027 National Subsidy Policy for Equipment and Consumer Goods](https://www.news.cn/politics/20261229/4ee5be6c8b7943bca6c143c87052a460/c.html) ⭐️ 8.0/10
+### [Federal Reserve Officials Signal Further Rate Hikes and Openness to Larger Increases](https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html) ⭐️ 9.0/10
 
-China's National Development and Reform Commission and Ministry of Finance officially released the 2027 national subsidy policy covering equipment updates like residential elevators and consumer goods including cleaning robots and new energy vehicles.
+Federal Reserve officials indicated at their December 8-9 meeting that further interest rate hikes are necessary to combat persistent inflation, with some policymakers open to larger 0.50 percentage point increases if price pressures do not ease toward the central bank's 2% target.
 
-telegram · zaihuapd · Dec 29, 11:22
+rss · CNBC Finance · Dec 30, 19:43
 
-**「Background」** The policy continues the government's ongoing economic support measures for domestic equipment modernization and consumer trade-ins from the previous year.
+**「Background」** The Federal Open Market Committee raised its benchmark borrowing rate to a range of 4% to 4.25% at the gathering and lifted its collective estimate of the neutral interest rate—the level that neither stimulates nor slows the economy—to 3.4%.
 
-**「Impact」** Manufacturers and buyers in sectors such as residential property upgrades, robotics, and automotive industries will receive financial support when updating qualifying equipment and purchasing new consumer goods.
+**「Impact」** Investors and financial markets experienced increased volatility and mixed stock performance as traders priced in a high probability of additional interest rate increases by the central bank.
 
-**Tags**: `#economic policy`, `#government subsidies`, `#consumer goods`, `#equipment updates`, `#market regulation`
+**Tags**: `#Federal Reserve`, `#Interest Rates`, `#Inflation`, `#Monetary Policy`, `#FOMC Minutes`
 
 ---
 
 <a id="item-finance-news-2"></a>
-### [Prediction Markets Face Legal and Regulatory Hurdles in 2027](https://www.cnbc.com/2026/12/29/what-2027-has-in-store-for-prediction-markets.html) ⭐️ 7.0/10
+### [Oracle Plans Multi-Billion Dollar Financing for OpenAI Chips](https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html) ⭐️ 8.0/10
 
-Prediction markets experienced major volume growth in 2026 driven largely by combo sports contracts, but the industry faces mounting legal battles, regulatory turf wars, and congressional scrutiny heading into 2027.
+According to The Information citing two people with knowledge of the matter, Oracle reportedly plans to borrow up to $15.7 billion from Broadcom to purchase custom Jalapeño chips, which it would then lease back to OpenAI.
 
-rss · CNBC Finance · Dec 29, 14:51
+telegram · zaihuapd · Dec 30, 07:31
 
-**「Background」** The growth followed expansion into sporting events like the FIFA World Cup and midterm election forecasting, while regulatory clashes emerged over whether states or the federal government have the right to oversee event contracts.
+**「Background」** Custom chips are specialized semiconductors designed for specific tasks like artificial intelligence computing, differing from standard hardware by offering higher efficiency for targeted workloads.
 
-**Tags**: `#Prediction Markets`, `#Regulation`, `#Legal Developments`, `#Financial Volume`
+**「Impact」** This arrangement provides cloud providers and AI developers with alternative financing models to fund the massive hardware infrastructure required for large-scale artificial intelligence models.
+
+**Tags**: `#Artificial Intelligence`, `#Corporate Financing`, `#Semiconductors`, `#Cloud Computing`
 
 ---
 
 <a id="item-finance-news-3"></a>
-### [China Issues 2030 Urban Infrastructure Plan](https://www.bjnews.com.cn/detail/1798547765129904.html) ⭐️ 7.0/10
+### [China Issues Ten Rules to Regulate Food Delivery Subsidies](https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=7818677859660477132&amp;amp;channelId=1215) ⭐️ 8.0/10
 
-Six Chinese government departments jointly issued the 14th Five-Year Plan period's successor, the National Urban Infrastructure Construction "15th Five-Year" Plan, targeting the basic completion of a modernized urban infrastructure system by 2030 with specific goals including the construction and renovation of 770,000 kilometers of underground pipe networks.
+On December 30, China's State Administration for Market Regulation issued ten rules prohibiting food delivery platforms from forcing merchants and couriers to absorb subsidy costs, and requiring platforms to publish trading rules at least seven days in advance.
 
-telegram · zaihuapd · Dec 29, 15:00
+telegram · zaihuapd · Dec 30, 12:53
 
-**「Background」** The plan outlines nine development indicators, five key tasks, seven major projects, and six safeguarding measures to upgrade urban utility and transport systems.
+**「Background」** The market regulator stated that aggressive platform subsidies and price competition had harmed the interests of merchants, delivery workers, and consumers while fueling irrational market competition.
 
-**「Impact」** Urban residents and businesses nationwide will be affected through improved public utility reliability, upgraded transportation, and enhanced safety measures for underground pipelines and disaster prevention.
+**「Impact」** Food delivery platforms must alter their promotional strategies to comply with the new restrictions against forcing costs onto workers and merchants or using long-term, large-scale subsidies to limit market competition.
 
-**Tags**: `#Infrastructure`, `#Urban Development`, `#Government Policy`, `#Construction`, `#Long-term Planning`
+**Tags**: `#regulation`, `#food delivery`, `#antitrust`, `#market supervision`, `#platform economy`
+
+---
+
+<a id="item-finance-news-4"></a>
+### [Taobao and Meituan Fined Over Group-Buying Features](https://www.jfdaily.com/sgh/detail?id=4121688) ⭐️ 7.0/10
+
+Local market regulators fined Taobao Flash Buy and Meituan 2 million RMB each for business violations related to their low-cost group-buying features.
+
+telegram · zaihuapd · Dec 30, 09:01
+
+**「Background」** Regulators penalized Taobao for taking over merchant management rights without agreement and Meituan for ignoring complaints about merchants being automatically enrolled in low-cost dining promotions.
+
+**「Impact」** Online platforms face stricter regulatory scrutiny regarding their treatment of third-party merchants and control over promotional features.
+
+**Tags**: `#Regulation`, `#E-commerce`, `#Taobao`, `#Meituan`, `#Antitrust`
+
+---
+
+<a id="item-finance-news-5"></a>
+### [Chinese Regulators Inspect Automakers on Supplier Payment Terms](https://www.cls.cn/detail/2577259) ⭐️ 7.0/10
+
+China's Ministry of Industry and Information Technology and the State Administration for Market Regulation conducted on-site supervision at major automotive and battery companies, including BYD and Seres, to investigate payment terms and ensure timely settlements for suppliers.
+
+telegram · zaihuapd · Dec 30, 10:01
+
+**「Background」** This on-site supervision enforces regulations requiring larger enterprises to settle payments for goods and services from small and medium-sized businesses within specified timeframes.
+
+**「Impact」** Automotive and battery supply chain suppliers can expect more standardized payment cycles and improved cash flow as regulators establish routine evaluations.
+
+**Tags**: `#Regulation`, `#Supply Chain`, `#Automotive`, `#China Economy`
 
 ---
 {% endraw %}
