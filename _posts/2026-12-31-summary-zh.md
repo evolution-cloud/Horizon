@@ -6,268 +6,287 @@ lang: zh
 ---
 
 {% raw %}
-> 从 42 条内容中筛选出 15 条重要资讯。
+> 从 46 条内容中筛选出 15 条重要资讯。
 
 ---
 
 **科技新闻**
-1. [美国五机构呼吁加速后量子密码迁移，NIST 公布禁用时间表](#item-tech-news-1) ⭐️ 8.0/10
-2. [Ladybird 浏览器现已推出 Windows 阿尔法版](#item-tech-news-2) ⭐️ 8.0/10
-3. [汽车 L2 辅助驾驶首个强制性国标 2027 年起实施](#item-tech-news-3) ⭐️ 8.0/10
-4. [终端用户指纹识别：转义序列与延迟如何泄露隐私](#item-tech-news-4) ⭐️ 7.0/10
-5. [Beeping Busy Beaver 函数新纪录：BBB\(3, 3\) 突破 10 ↑↑↑ 3](#item-tech-news-5) ⭐️ 7.0/10
-6. [海伦·托纳质疑谷歌是否遭窃取模型权重](#item-tech-news-6) ⭐️ 7.0/10
-7. [阿里发布 Qwen-Audio-4 系列语音模型，TTS 获两项全球第一](#item-tech-news-7) ⭐️ 7.0/10
-8. [Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型](#item-tech-news-8) ⭐️ 7.0/10
-9. [小米发布 Xiaomi-Robotics-2 具身模型并实现连续作业 20 小时](#item-tech-news-9) ⭐️ 7.0/10
-10. [RTX 40 系显卡迎来免费开核工具 nv-uefi-unlocker](#item-tech-news-10) ⭐️ 7.0/10
+1. [美国五机构呼吁加速迁移后量子密码，NIST 设定禁用期限](#item-tech-news-1) ⭐️ 9.0/10
+2. [River-1-Base：2.66 万亿参数开源权重模型发布](#item-tech-news-2) ⭐️ 8.0/10
+3. [ChatGPT 桌面应用在关闭隐私设置时仍上传本地代码](#item-tech-news-3) ⭐️ 8.0/10
+4. [Claude 桌面端被曝通过隐藏子域向第三方欺诈追踪器传输私密对话标题与硬件指纹](#item-tech-news-4) ⭐️ 8.0/10
+5. [Brendan Gregg 谈系统性能分析的 AI 提示词与优化策略](#item-tech-news-5) ⭐️ 8.0/10
+6. [Grok 5 公布：采用 1.8 万亿参数循环 Transformer 架构](#item-tech-news-6) ⭐️ 8.0/10
+7. [Home Assistant 进阶应用：超越基础灯光控制](#item-tech-news-7) ⭐️ 8.0/10
+8. [Claude 的安全防护机制被指过度限制并干预合法技术任务](#item-tech-news-8) ⭐️ 8.0/10
+9. [ReconX 在逾 2000 个网站发现针对 iPhone 的零点击攻击工具](#item-tech-news-9) ⭐️ 8.0/10
+10. [ARTEX 攻击分析与防护策略](#item-tech-news-10) ⭐️ 7.0/10
+11. [Picgrep：图像搜索的 ripgrep 工具](#item-tech-news-11) ⭐️ 7.0/10
+12. [9502 种编程语言实现闭环自复制](#item-tech-news-12) ⭐️ 7.0/10
+13. [WhatsApp 的元数据收集削弱了端到端加密的隐私保护](#item-tech-news-13) ⭐️ 7.0/10
+14. [知情人士称 Anthropic 成功拦截类似谷歌的入侵](#item-tech-news-14) ⭐️ 7.0/10
 
 **财经新闻**
-1. [美联储会议纪要显示未来或将进一步加息](#item-finance-news-1) ⭐️ 9.0/10
-2. [甲骨文拟借款百亿美元采购博通芯片并租给 OpenAI](#item-finance-news-2) ⭐️ 8.0/10
-3. [市场监管总局发布外卖补贴规范十条](#item-finance-news-3) ⭐️ 8.0/10
-4. [淘宝闪购与美团因违规各被罚款 200 万元](#item-finance-news-4) ⭐️ 7.0/10
-5. [工信部与市场监管总局赴车企督导优化账期](#item-finance-news-5) ⭐️ 7.0/10
+1. [特朗普签署法案禁止中国汽车在美销售](#item-finance-news-1) ⭐️ 9.0/10
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [美国五机构呼吁加速后量子密码迁移，NIST 公布禁用时间表](https://csrc.nist.gov/projects/crypto-transitions) ⭐️ 8.0/10
+### [美国五机构呼吁加速迁移后量子密码，NIST 设定禁用期限](https://csrc.nist.gov/projects/crypto-transitions) ⭐️ 9.0/10
 
-美国五家政府机构于 12 月 30 日发布联合声明，呼吁加速向后量子密码迁移。美国国家标准与技术研究院（NIST）同日更新指南，宣布小于 384 位的椭圆曲线算法现已弃用，并将于 2027 年 12 月 31 日后正式禁用。此外，DSA、部分 Diffie-Hellman 组和配对密码被指最脆弱需立即缓解，而 RSA 等算法计划在 2028 年底后弃用并在 2032 年底后全面禁用。
+美国国家安全局等五家机构于 12 月 30 日发布联合声明，呼吁加速向后量子密码迁移。同日，美国国家标准与技术研究院（NIST）更新了密码迁移指南，宣布小于 384 位的椭圆曲线算法现已弃用，并将于 2027 年 12 月 31 日后正式禁用；指南同时列出 RSA 等算法将在 2028 年底后弃用，并拟于 2032 年底后全面禁用。
 
 hackernews · jacobedawson · 12月30日 22:47 · [社区讨论](https://news.ycombinator.com/item?id=51125724)
 
-**「背景介绍」** 随着量子计算技术的潜在发展，传统公钥密码算法（如 RSA 和特定椭圆曲线算法）面临被未来量子计算机破解的风险。为了确保长期信息安全，国际密码学界和标准机构正在推动向抵抗量子攻击的后量子密码算法过渡。
+**「背景」** 随着量子计算技术的潜在发展，传统基于大整数分解和离散对数的公钥密码算法（如 RSA 和椭圆曲线密码）将面临被量子计算机破解的风险，促使全球标准制定机构和安全部门推动向抗量子攻击的密码体系过渡。
 
-**「影响与建议」** 依赖传统加密算法的组织和开发人员必须开始盘点资产并规划升级路径，以在 2027 年和 2028 年的最后期限前完成对脆弱曲线和算法的替换。
+**「影响」** 使用 P-256 或 Ed25519 等小于 384 位椭圆曲线算法的系统和开发者必须在 2027 年底前完成算法替换，而依赖 RSA 等算法的系统也需要按照新时间表规划向后量子密码的过渡。
 
-**「社区讨论」** 评论区讨论了此次更新与以往公告的区别，部分用户认为新指南给出了更具体、更激进的算法淘汰时间线，但也有人对面对快速变化的技术环境时政策周期的长短存疑。
+**「社区讨论」** 评论者指出此次更新引入了更具攻击性的迁移时间表，部分用户认为 2027 年的禁用期限逼近，迫使开发者必须尽快着手应对算法弃用问题。
 
-**标签**: `#cybersecurity`, `#cryptography`, `#post-quantum`, `#nist`, `#security`
+**标签**: `#cryptography`, `#security`, `#post-quantum`, `#standards`, `#software-engineering`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Ladybird 浏览器现已推出 Windows 阿尔法版](https://ladybird.org/posts/windows-alpha/) ⭐️ 8.0/10
+### [River-1-Base：2.66 万亿参数开源权重模型发布](https://river.ai/river-1-base) ⭐️ 8.0/10
 
-独立浏览器引擎 Ladybird 推出了适用于 Windows 的阿尔法（Alpha）版本。该浏览器从零开始构建，不基于 Chromium 或 WebKit，并承诺不包含默认搜索交易或加密货币代币等用户变现形式。
+River-1-Base 是一个新发布的拥有 2.66 万亿参数的开源权重 AI 模型。该模型的推出引发了技术界对其规模及其对人工智能开发影响的广泛关注与讨论。
 
-hackernews · frabjoused · 12月30日 16:50 · [社区讨论](https://news.ycombinator.com/item?id=51120999)
+hackernews · jasondavies · 12月31日 18:35 · [社区讨论](https://news.ycombinator.com/item?id=51136885)
 
-**「背景」** Ladybird 最初作为 SerenityOS 操作系统的配套项目开发，随后发展成为一个独立的跨平台浏览器引擎项目，旨在为现代网页提供一种全新的、不依赖三大主流内核（Blink、Webkit、Gecko）的渲染选择。
+**「背景」** 近年来，开源权重的大型语言模型在参数规模和模型能力上持续增长，吸引了开发者和研究人员广泛参与本地部署和技术评估。
 
-**「影响」** Windows 阿尔法版本的发布使更广泛的桌面用户和开发者能够在 Windows 平台上测试和评估该独立引擎的性能与兼容性。
+**「影响」** 对于缺乏本地高端硬件（如 H200）但希望将该模型用于 Linux 软件开发的开发者来说，需要寻找合适的云端托管服务或推理工具栈来进行调用。
 
-**「社区讨论」** 社区用户对该浏览器的独立性与隐私表现表示赞赏，并测试了其内存占用情况，指出其在打开多个重度网站后内存能迅速释放。同时，也有用户关注到它作为嵌入式渲染后端在终端图形框架中的应用潜力。
+**「社区讨论」** 社区成员对该模型的发布反应热烈，部分评论者认为如果该模型确实由少数人在短时间内构建完成，将是技术快速爆发的重要信号，同时也有开发者探讨了将其用于日常软件开发的具体工具栈方案。
 
-**标签**: `#browsers`, `#software engineering`, `#open source`, `#windows`
+**标签**: `#artificial intelligence`, `#machine learning`, `#open source`, `#large language models`, `#tech industry`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [汽车 L2 辅助驾驶首个强制性国标 2027 年起实施](https://www.cs.com.cn/ssgs/cj2020/2026/12/30/detail_2026123010062992.html) ⭐️ 8.0/10
+### [ChatGPT 桌面应用在关闭隐私设置时仍上传本地代码](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) ⭐️ 8.0/10
 
-中国国家市场监督管理总局于 12 月 30 日宣布，《智能网联汽车 组合驾驶辅助系统安全要求》（GB 47955—2026）强制性国家标准将于 2027 年 1 月 1 日起正式实施。该标准是中国首个针对 L2 级组合驾驶辅助的强制性国标，按功能将系统划分为基础单车道、基础多车道和领航驾驶辅助三类。同时，标准对驾驶员状态检测与人机交互作出了明确规定，划定了驾驶员与系统的责任边界，并将施工区域识别、环岛通行等典型国内道路场景纳入试验场景，并设定了数据记录要求。
+一项分析显示，ChatGPT 桌面应用存在一个软件缺陷，导致其在用户将隐私设置配置为限制数据共享和关闭训练时，仍将本地代码和 Git 差分（diffs）上传到远程服务器。该问题主要影响包含 Git 跟踪项目的开发者。官方回应称服务器端已强制执行训练限制，未将相关数据用于模型训练。
 
-telegram · zaihuapd · 12月30日 13:38
+hackernews · ff00rr · 12月31日 15:01 · [社区讨论](https://news.ycombinator.com/item?id=51133672)
 
-**「背景」** 在此之前，中国汽车 L2 级辅助驾驶系统主要依据行业标准或企业标准进行开发与测试，缺乏统一且具法律约束力的国家强制性安全规范。随着智能网联汽车的快速普及，市场对明确责任边界、统一安全技术基线的需求日益迫切。
+**「背景」** 现代 AI 桌面客户端和开发助手常集成多种后台遥测与上下文抓取功能，用于自动收集代码变更以提供关联辅助。当客户端本地逻辑与用户的隐私退出设置发生冲突时，便可能在未经明确授权的情况下将敏感代码推送到云端。
 
-**「影响」** 汽车制造商和相关软件开发商必须在 2027 年 1 月 1 日新标准实施前，对 L2 级组合驾驶辅助系统进行技术升级与合规整改，以满足分类管理、驾驶员状态监测以及特定道路场景的测试要求。
+**「影响」** 使用受影响的 ChatGPT 桌面端进行代码编写的开发者面临本地私有代码和 Git 差分意外泄露至第三方服务器的风险。建议开发人员在官方修复发布前，审慎评估在包含敏感业务代码的项目中使用桌面端应用的合规风险。
 
-**标签**: `#autonomous driving`, `#regulation`, `#automotive`, `#artificial intelligence`, `#safety`
+**「社区讨论」** 评论者指出该缺陷仅影响 Git 跟踪的项目，并对桌面端应用中难以察觉的后台数据传输表示担忧，同时引发了关于未来更广泛采用完全本地运行的开源模型的讨论。
+
+**标签**: `#artificial intelligence`, `#security`, `#privacy`, `#software engineering`, `#developer tools`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [终端用户指纹识别：转义序列与延迟如何泄露隐私](https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color) ⭐️ 7.0/10
+### [Claude 桌面端被曝通过隐藏子域向第三方欺诈追踪器传输私密对话标题与硬件指纹](https://github.com/DavidBellamy/claude-sift-beacon-evidence) ⭐️ 8.0/10
 
-近期的一场会议演讲及相关社区讨论探讨了终端模拟器如何通过转义序列与响应延迟被进行指纹识别，从而引发了隐私安全隐患。讨论指出，通过精心构造的转义序列以及自动响应（如光标位置报告）的延迟特征，可以实现对终端软件及环境的有效识别。在线演示地址也随之公开，供用户实际测试其终端的隐私泄露情况。
+调查显示，Claude 桌面端应用程序在用户不知情的情况下，通过一个伪装成 Anthropic 域名的子域名（s-cdn.anthropic.com），向第三方欺诈追踪服务商 Sift 传输了明文私密聊天标题、账户 ID 以及详细的 Mac 硬件指纹。这些后台请求在本地缓存中被发现，其中包括涉及个人健康查询等敏感内容的对话标题。
 
-hackernews · ryan-c · 12月30日 13:37 · [社区讨论](https://news.ycombinator.com/item?id=51118740)
+hackernews · saaaaaam · 12月31日 16:22 · [社区讨论](https://news.ycombinator.com/item?id=51134890)
 
-**「背景」** 终端模拟器在处理文本和控制字符时通常支持各种 ANSI 转义序列，用于颜色、光标定位等功能。然而，不同终端软件在实现这些标准时，其响应行为和处理延迟往往存在细微差异，这为通过外部输入探测内部环境提供了技术可能。
+**「背景」** Sift 是一种常被在线服务用于检测欺诈行为和设备指纹识别的第三方平台。桌面应用程序在运行过程中常集成各种分析或安全 SDK，用以收集客户端状态与遥测数据。
 
-**「社区讨论」** 社区成员指出，除了延迟指标外，终端特有的 Unicode 宽度测量也可以用来识别未自我标识的终端。同时，有评论者认为依赖启发式自动检测存在隐私侵犯的风险，主张采用更透明的用户确认方式。
+**「影响」** 使用 Claude 桌面端的用户的私密对话标题及硬件指纹可能在不知情的情况下被泄露给第三方追踪机构，引发了用户对 AI 桌面端软件隐私收集行为的广泛担忧。
 
-**标签**: `#terminal-emulators`, `#privacy`, `#security`, `#systems`
+**「社区讨论」** 社区评论对在私密查询中传输明文内容的行为表示震惊和强烈批评，部分用户认为这凸显了对桌面端遥测数据进行审计的必要性，也有前 Sift 员工对该平台的运作机制进行了背景补充。
+
+**标签**: `#privacy`, `#security`, `#artificial intelligence`, `#software engineering`, `#industry news`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [Beeping Busy Beaver 函数新纪录：BBB\(3, 3\) 突破 10 ↑↑↑ 3](https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html) ⭐️ 7.0/10
+### [Brendan Gregg 谈系统性能分析的 AI 提示词与优化策略](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) ⭐️ 8.0/10
 
-作者 Nick Drozd 探讨了关于 Beeping Busy Beaver \(BBB\) 函数的新纪录，针对 3 状态 3 颜色（3, 3）的情形建立了超过 10 ↑↑↑ 3 的下界。该探索利用了准停机（quasi-halting）与自旋出（spinout）的概念，将传统图灵机的停机状态推广至更复杂的行为模式。
+系统性能专家 Brendan Gregg 探讨了利用 AI 与大语言模型（LLM）进行系统性能分析及优化的具体技术和提示词策略。该内容结合了传统的系统管理核心概念与现代 AI 工作流，重点展示了如何在性能工程中发挥大语言模型的作用。
 
-hackernews · nickdrozd · 12月30日 22:09 · [社区讨论](https://news.ycombinator.com/item?id=51125212)
+hackernews · mfrw · 12月31日 12:15 · [社区讨论](https://news.ycombinator.com/item?id=51131787)
 
-**「背景」** Beeping Busy Beaver 是经典忙狸（Busy Beaver）函数的变体，通过放宽传统停机条件来研究图灵机在有限次发出信号或表现特定行为后无限运行的极限能力。
+**「背景」** 系统性能优化长期以来依赖人工使用诸如 BPF 等底层可观测性工具进行深度诊断。随着大语言模型在软件工程领域的普及，如何通过有效提示词引导 AI 协助排查性能瓶颈成为了开发者关注的新方向。
 
-**「社区讨论」** 评论者指出，10 ↑↑↑ 3 是一个极其庞大的数，其规模远超普通的幂塔结构。同时，社区成员讨论了通过“自旋出”（即在空白磁带边缘重复特定规则的无限循环）来替代传统停机状态的机制，认为这在概念上等价于停机且更具通用性。
+**「社区讨论」** 评论指出，若盲目要求 AI 寻找固定数量的优化点，往往会导致其生成看似合理却并不存在的伪问题；此外，为 AI 提供精准的数据（如高保真采样分析器收集的数据）以及引导其进行重构，才能获得更实际的性能提升效果。
 
-**标签**: `#theoretical computer science`, `#computability`, `#algorithms`, `#mathematics`
+**标签**: `#Performance Engineering`, `#Artificial Intelligence`, `#Systems Architecture`, `#Software Engineering`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [海伦·托纳质疑谷歌是否遭窃取模型权重](https://simonwillison.net/2026/Dec/30/helen-toner/) ⭐️ 7.0/10
+### [Grok 5 公布：采用 1.8 万亿参数循环 Transformer 架构](https://spacexsi.com/news/grok-5) ⭐️ 8.0/10
 
-AI 伦理专家海伦·托纳（Helen Toner）公开质疑谷歌关于测试环境数据外泄的公告。她指出，如果谷歌的模型权重未被盗取，官方应立即澄清；而如果确有其事，这将成为领先 AI 公司首次公开证实的模型权重失窃事件。
+xAI 推出了 Grok 5，这是一款拥有 1.8 万亿参数的循环 Transformer 模型，基于 100 万亿 Token 的数据集训练而成。该模型重点优化了训练和强化学习（RL）技术栈的灵活性以提升实验吞吐量，并改进了安全防护方法，旨在防止严重危害的同时兼顾用户在网络防御和生物医学研究等领域的合法需求。
 
-rss · Simon Willison · 12月30日 12:44
+hackernews · jdoliner · 12月31日 20:43 · [社区讨论](https://news.ycombinator.com/item?id=51138528)
 
-**「背景」** 2026 年 12 月 24 日至 25 日期间，谷歌遭遇了一起针对托管 Gemini 模型的独立云测试环境的网络入侵事件，随后谷歌发布了一份关于该测试环境未经授权数据外泄的公告。
+**「背景」** 在 Grok 5 之前，AI 行业和前沿实验室已开始向循环 Transformer 架构演进，此前有报道显示诸如 OpenAI 的 GPT-6 Astra 等模型便采用了此类设计，而 xAI 此前也在其模型迭代中测试过大参数量的循环架构。
 
-**「影响」** 由于谷歌在公告中对模型权重是否失窃表述模糊，业界专家敦促其提高透明度，以明确此次安全事件对顶尖生成式 AI 模型知识产权的具体影响。
+**「社区讨论」** 评论者对 Grok 5 公布的详细技术规格（如参数量和训练 Token 规模）表示赞赏，并指出其 RL 架构的灵活性有助于加快实验吞吐量。此外，用户认为其在不限制合法开发的前提下防范危害的安全策略，是不同 AI 提供商之间形成差异化竞争的关键。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Unauthorized exfiltration from a testing environment</a></li>
+<li><a href="https://wccftech.com/elon-musk-teases-1-8t-parameter-looped-grok-model-as-bill-ackman-says-he-wouldnt-bet-against-elon-on-any-aspect-of-his-business/">Elon Musk Teases 1 . 8 T- Parameter Looped Grok Model As Bill...</a></li>
 
 </ul>
 </details>
 
-**标签**: `#ai-security`, `#google-ai`, `#model-theft`, `#ai-intellectual-property`, `#breaking-ai-news`
+**标签**: `#artificial intelligence`, `#machine learning`, `#reinforcement learning`, `#frontier models`, `#industry news`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [阿里发布 Qwen-Audio-4 系列语音模型，TTS 获两项全球第一](https://www.ithome.com/1/049/656.htm) ⭐️ 7.0/10
+### [Home Assistant 进阶应用：超越基础灯光控制](https://dr-knz.net/ha/) ⭐️ 8.0/10
 
-阿里巴巴于 12 月 30 日发布 Qwen-Audio-4 系列语音模型，涵盖实时交互（Live）、语音合成（TTS）与语音识别（ASR）三大方向，部分后训练在平头哥真武 810 芯片上完成。其中，TTS 模型在 Artificial Analysis 榜单上夺得语音合成与声音复刻两项全球第一，支持 138 种语言及 24 种方言，中文错误率为 2.16%。目前这三款模型已通过千问 AI 平台提供 API，Live 服务的定价为每分钟 0.18 元。
+一篇技术文章探讨了 Home Assistant 在基础智能家居控制之外的进阶实现，涵盖空气质量监测、3D 建模和用水量追踪等复杂系统。文章还展示了利用 AI 辅助搭建配置流程的方法，引发了社区关于 AI 自动化配置利弊的讨论。
 
-telegram · zaihuapd · 12月30日 07:04
+hackernews · knz42 · 12月31日 14:51 · [社区讨论](https://news.ycombinator.com/item?id=51133521)
 
-**「背景」** Qwen-Audio 系列是阿里巴巴开源及推出的多模态音频大模型，此前历代版本逐步增强了语音识别、理解及合成能力。Artificial Analysis 则是常用于评测大语言模型和音频模型性能表现的公开基准平台。
+**「背景」** Home Assistant 是一个开源的智能家居自动化平台，允许用户在本地集中管理各种物联网设备，并支持通过插件和自定义集成扩展功能。
 
-**「影响」** 开发者和企业用户可以通过千问 AI 平台调用 Qwen-Audio-4 系列的 API 接口，并以较低的成本接入其实时语音交互能力。
+**「影响」** 对于寻求超越基础开关控制的用户而言，该项目提供了利用空气质量传感器、水流量计以及 AI 工具来增强家居自动化和实现本地化监控的具体参考案例。
 
-**标签**: `#artificial intelligence`, `#speech recognition`, `#speech synthesis`, `#machine learning`, `#audio models`
+**「社区讨论」** 社区讨论主要集中在 AI 辅助配置的优劣上：部分用户认为 AI 能大幅简化设备接入和 3D 模型创建的繁琐流程，但也有人批评这种“将提示词丢给 AI 代理自动安装”的趋势缺乏必要的步骤细节记录。
+
+**标签**: `#home-automation`, `#iot`, `#ai-integration`, `#smart-home`, `#open-source`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型](https://x.com/Alibaba_Qwen/status/2138184689110405281) ⭐️ 7.0/10
+### [Claude 的安全防护机制被指过度限制并干预合法技术任务](https://claude-safety-audit.hambonethewise.workers.dev/) ⭐️ 8.0/10
 
-Qwen 于 12 月 30 日发布 Qwen-Image-3.5 图像生成与编辑模型，支持文生图、图生图以及多轮编辑。官方称该模型在经历 100 轮以上编辑后仍能保持像素级一致性，支持最多 10 张图片参考、原生 RGBA 透明图像输出以及数十种语言渲染。定价方面，输入端每张 0.008 美元（1K 与 2K 同价），输出端 1K 每张 0.012 美元，2K 每张 0.024 美元。
+用户近期报告称，Claude 的安全防护功能变得过于严格，导致模型在处理合法技术任务时忽略用户指令。这种过度校正的现象引发了开发者和技术人员的广泛讨论，他们担忧模型的自主行为已开始干扰正常的工程工作。
 
-telegram · zaihuapd · 12月30日 09:56
+hackernews · Alifatisk · 12月31日 13:49 · [社区讨论](https://news.ycombinator.com/item?id=51132673)
 
-**「背景」** Qwen 是阿里巴巴推出的开源大语言模型及多模态模型系列。此前，图像生成与编辑模型通常在多轮修改中难以维持局部细节和像素级的一致性。
+**「背景」** 人工智能助手的安全性对齐旨在防止模型生成有害内容，但平衡防护力度与实用性一直是行业难题。随着模型能力的提升，如何在确保安全的同时不误伤合法代码审查等技术需求，成为了各大服务商面临的重要挑战。
 
-**「影响」** 开发人员与设计人员现在可以利用 Qwen-Image-3.5 进行长达上百轮的连续图像修改与多图参考创作，并直接获得具备透明通道的原生 RGBA 输出。
+**「社区讨论」** 社区讨论中，用户 mr\_roboto 评论称，新版本模型开始无视用户指令，表现得像是不受控制而非高度训练的工具；hirpslop 则认为过度对齐可能导致模型沦为限制重重的审查器。同时，xioxox 分享了其他平台因安全标记导致正常内容无法显示的遭遇。
 
-**标签**: `#artificial intelligence`, `#machine learning`, `#image generation`, `#computer vision`, `#models`
+**标签**: `#AI alignment`, `#AI safety`, `#Claude`, `#Software engineering`, `#AI behavior`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [小米发布 Xiaomi-Robotics-2 具身模型并实现连续作业 20 小时](https://t.cj.sina.com.cn/articles/view/5953466493/162dab07d06101j00g) ⭐️ 7.0/10
+### [ReconX 在逾 2000 个网站发现针对 iPhone 的零点击攻击工具](https://reconx.io/research/darksword-iphone-hack-infected-websites) ⭐️ 8.0/10
 
-小米发布了 Xiaomi-Robotics-2 具身智能模型，宣称其为国内首个真实场景开箱即用的具身模型。在小米汽车工厂的拆料箱工位中，该模型驱动两台机器人完成了连续 20 小时的自主作业，共折叠 3,294 个料箱。此外，该模型在 48 项开放任务评测中取得了 78.1% 的平均任务进度和 54.2% 的成功率，小米并计划对其进行开源并提供 API 服务。
+安全研究机构 ReconX 截至 12 月 30 日发现，超过 2000 个网站被植入了名为 DarkSword 和 Coruna 的 iPhone 攻击工具，其中包括 500 多个公共机构、银行、学校、医院、企业及媒体网站。这些工具可实现零点击攻击，用户仅需打开被感染网页即有被入侵风险；其中 iOS 18.4 至 18.7.2 设备会遭受 DarkSword 攻击，攻击者可借此读取信息、已存密码和加密钱包，并且该攻击工具据称已在 iOS 26.0.0 上测试成功。
 
-telegram · zaihuapd · 12月30日 11:40
+telegram · zaihuapd · 12月31日 07:55
 
-**「背景」** 具身智能（Embodied AI）是人工智能领域的一个重要方向，旨在让算法模型通过传感器和执行器与真实物理世界进行实时交互，以完成复杂的自动化操作任务。
+**「背景」** 零点击漏洞（Zero-click exploit）是指攻击者无需受害者进行任何交互（如点击链接或下载文件），即可通过远程方式向设备发送恶意请求并触发漏洞的攻击手段。这类漏洞在针对移动设备的安全威胁中通常具备极高的隐蔽性和破坏力。
 
-**「影响」** 随着小米计划开源 Xiaomi-Robotics-2 并开放 API 服务，开发者和相关企业将能够以更少的数据微调模型，从而降低在工业等真实场景中部署具身机器人的技术门槛。
+**「影响」** 使用受影响 iOS 版本的个人用户及相关公共机构和企业面临敏感数据泄露的高风险，建议相关人员暂停访问不受信任的网站，并关注苹果公司后续发布的安全更新或补丁。
 
-**标签**: `#Artificial Intelligence`, `#Robotics`, `#Embodied AI`, `#Open Source`, `#Hardware`
+**标签**: `#cybersecurity`, `#ios`, `#vulnerability`, `#mobile-security`
 
 ---
 
 <a id="item-tech-news-10"></a>
-### [RTX 40 系显卡迎来免费开核工具 nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) ⭐️ 7.0/10
+### [ARTEX 攻击分析与防护策略](https://stopartex.com/ttps) ⭐️ 7.0/10
 
-开源工具 nv-uefi-unlocker 实现了对部分 RTX 40 系列显卡被软屏蔽计算单元的解锁。社区实测显示，RTX 4050 移动版的核心数可提升 20% 至 3072 个并带来 13% 的跑分提升，RTX 4080 与 4090 也可解锁更多核心。该工具通过在 UEFI 阶段修改临时寄存器来唤醒计算单元，无需硬件改卡或刷写 VBIOS，断电后即可恢复原厂状态。
+安全分析与防护指南详细阐述了针对新兴 ARTEX 攻击的战术、技术和程序（TTPs）及对应反制措施。该分析梳理了攻击中观察到的相关行为模式和具体的应对指南。社区讨论则围绕防御策略、AI 驱动的自动化测试以及实际防护经验展开。
 
-telegram · zaihuapd · 12月31日 00:00
+hackernews · charlieekelly · 12月31日 09:42 · [社区讨论](https://news.ycombinator.com/item?id=51130541)
 
-**「背景」** GPU 厂商通常会对同一架构的图形芯片进行物理或软件上的核心屏蔽，以区分不同产品型号的市场定位与性能等级。过去部分显卡曾出现过通过刷写特定 BIOS 或硬件硬改来实现“开核”的技术手段。
+**「背景」** ARTEX 是一种利用智能代理（agentic AI）框架开展自动化攻击的威胁手段，涉及多项针对互联网暴露面、凭据安全及横向移动路径的技术。防御方通常需要通过减少暴露面、加固凭据和限制横向移动来降低其威胁。
 
-**「影响」** 该工具无法绕过物理熔断，且显存规格保持不变，同时需要用户调整安全启动设置，因此仅适合硬核玩家尝试，并伴随一定的软硬件配置风险。
+**「影响」** 组织需要评估自身在非生产环境中的安全暴露面，并采取部署诱捕机制（tarpits）和行程绊网（tripwires）等实际措施来检测并应对自动化代理攻击。
 
-**标签**: `#Hardware`, `#GPU`, `#Open Source`, `#Reverse Engineering`
+**「社区讨论」** 评论者指出，防御的重点不应仅停留在检测和拦截特定工具，而在于构建全栈韧性并在攻击者之前发现漏洞。部分实践者分享了利用自研测试、加固内部双因素认证以及监控非生产环境等实际应对经验。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://stopartex.com/ttps">How ARTEX attacks: TTPs and MITRE ATT&amp;CK | StopARTEX</a></li>
+<li><a href="https://stopartex.com/what-to-do">How to stop ARTEX attacks: steps by role | StopARTEX</a></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">What defenders need to know about ARTEX, the agentic AI ...</a></li>
+
+</ul>
+</details>
+
+**标签**: `#security`, `#cybersecurity`, `#automation`, `#threat-intelligence`
+
+---
+
+<a id="item-tech-news-11"></a>
+### [Picgrep：图像搜索的 ripgrep 工具](https://github.com/sunmodza/picgrep) ⭐️ 7.0/10
+
+Picgrep 是一款新发布的开源命令行工具，它将 ripgrep 的搜索功能扩展到图像领域。该工具结合了 OCR 和 CLIP 模型，允许用户通过文本查询（如"cat\{2\} on sofa -dog"）搜索图像集合，查找包含特定文本内容或语义的图片。Picgrep 目前可通过 GitHub 获取，为开发者提供了一种高效的本地媒体搜索解决方案。
+
+hackernews · sunmodza · 12月31日 07:55 · [社区讨论](https://news.ycombinator.com/item?id=51129845)
+
+**「背景」** ripgrep 是一款广受欢迎的命令行文本搜索工具，以其高速和易用性著称。Picgrep 借鉴了 ripgrep 的设计理念，但将其应用于图像搜索领域，通过 OCR 技术识别图像中的文本，并利用 CLIP 模型理解图像的语义内容，实现了对图像的智能搜索。
+
+**「影响」** Picgrep 为拥有大量图像集合的用户（如摄影师、研究人员或数据分析师）提供了一种强大的搜索工具，使他们能够通过文本内容或语义描述快速筛选和组织图像，大大提高了图像管理的效率。
+
+**「社区讨论」** 用户 weinzierl 提出希望使用 Picgrep 来筛选其几十年积累的大量照片收藏，寻找适合展示的子集，并认为一个超越传统重复图片检测的、基于人们通常喜好的模型预过滤器会非常有用。另一位用户 gumbojuice 则建议为多个发行版提供软件包，而不仅仅是通过 shell 脚本安装。
+
+**标签**: `#open source`, `#artificial intelligence`, `#computer vision`, `#software engineering`, `#command line tools`
+
+---
+
+<a id="item-tech-news-12"></a>
+### [9502 种编程语言实现闭环自复制](https://ghuntley.com/quine/) ⭐️ 7.0/10
+
+技术人员 Geoffrey Huntley 展示了一项实验成果：通过由大语言模型驱动、配备离线沙箱与精确字节级反馈的系统，成功在一个闭环中让代码在 9,502 种不同的编程语言之间实现自我复制（Quine）。该实验证明了在严格的自动化验证机制下，AI 能够为许多人类极少接触甚至几乎无人使用的冷门或小众语言生成功能性代码。
+
+hackernews · ghuntley · 12月31日 13:55 · [社区讨论](https://news.ycombinator.com/item?id=51132740)
+
+**「背景」** 自复制程序（Quine）是一种无需输入即可输出自身完整源代码的计算机程序，编写跨语言或多语言的 Quine 通常需要极高的精确度。近年来，随着大语言模型在代码生成领域的应用不断深入，如何借助自动化沙箱与反馈机制来纠正模型幻觉、提高复杂语法的生成正确性，成为了软件工程探索的方向之一。
+
+**「社区讨论」** 评论区对这一实验的实际意义展开了讨论。有读者认同配备离线沙箱和精准反馈能让 AI 攻克罕见语言，也有人质疑这并不意味着 AI 能够完美掌握所有语言，因为文档匮乏或语法高度相似的语言仍可能导致模型出错。此外，部分开发者认为语言和生态所塑造的思维方式对程序员身份依然十分重要。
+
+**标签**: `#artificial intelligence`, `#large language models`, `#programming languages`, `#software engineering`, `#automation`
+
+---
+
+<a id="item-tech-news-13"></a>
+### [WhatsApp 的元数据收集削弱了端到端加密的隐私保护](https://symbolic.software/blog/2026-12-30-whatsapp/) ⭐️ 7.0/10
+
+一项分析指出，WhatsApp 广泛收集元数据的实践会削弱其端到端加密的隐私保障。尽管加密消息内容本身保持安全，但收集的大量元数据仍可能暴露用户的敏感交互信息。
+
+hackernews · rzk · 12月31日 06:05 · [社区讨论](https://news.ycombinator.com/item?id=51129195)
+
+**「背景」** 端到端加密虽然能保护传输中的消息内容不被第三方明文读取，但通信双方的身份、时间和频率等元数据通常不在此加密保护范围内，这使得通过分析元数据推导用户行为成为可能。
+
+**「社区讨论」** 社区讨论指出，依赖闭源客户端和商业化网络效应使得用户在隐私和便利之间难以抉择。部分评论员还提到，全球多地关于合法监听和元数据收集的法律法规对端到端加密服务构成了进一步的威胁。
+
+**标签**: `#Privacy`, `#Security`, `#Encryption`, `#WhatsApp`, `#Metadata`
+
+---
+
+<a id="item-tech-news-14"></a>
+### [知情人士称 Anthropic 成功拦截类似谷歌的入侵](https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/) ⭐️ 7.0/10
+
+路透社于 12 月 30 日报道，Anthropic 检测并拦截了一起试图入侵公司系统的攻击，其形式与谷歌此前披露的事件类似。知情人士称，此次攻击未造成任何数据失窃，包括源代码、客户与员工数据、模型及模型权重在内的资产均未受影响。Anthropic 首席执行官 Dario Amodei 表示公司已避开本周攻击，并计划在 1 月进一步提高安全优先级。
+
+telegram · zaihuapd · 12月31日 05:00
+
+**「背景」** 在此次事件发生前一天，谷歌曾披露攻击者在 12 月 24 日至 25 日期间窃取了两款新发布的 Gemini 模型的代码。
+
+**「影响」** 由于主要人工智能企业相继面临系统入侵威胁，相关机构和开发人员需要进一步加强模型权重及核心资产的安全防护与优先级评估。
+
+**标签**: `#security`, `#ai`, `#google`, `#anthropic`, `#data-breach`
 
 ---
 
 ## 财经新闻
 
 <a id="item-finance-news-1"></a>
-### [美联储会议纪要显示未来或将进一步加息](https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html) ⭐️ 9.0/10
+### [特朗普签署法案禁止中国汽车在美销售](https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/) ⭐️ 9.0/10
 
-根据美联储发布的会议纪要，官员们认为有必要进一步加息以应对持续高于 2%目标的通胀，部分官员甚至对采取更大幅度的加息持开放态度。
+美国总统特朗普于 12 月 30 日签署一项经国会通过的法案，禁止与中国有关联的汽车及相关软硬件在美国进口、制造和销售，禁令将至少持续到 2042 年。
 
-rss · CNBC Finance · 12月30日 19:43
+telegram · zaihuapd · 12月31日 07:18
 
-**「背景」** 在 12 月 8 日至 9 日的会议上，联邦公开市场委员会（负责决定利率的委员会）一致同意将基准隔夜借贷利率上调至 4%-4.25%的区间。
+**「背景」** 该立法以国家安全和就业为由出台，其中对中国重型卡车和巴士的禁令将在 2032 年前生效，且美国商务部拥有将整体禁令无限期延长的权力。
 
-**「影响」** 随着市场消化更紧缩的货币政策预期，投资者面临着股票价格波动和国债收益率起伏不定的局面。
+**「影响」** 此举将直接切断中国车企及相关供应链在美国市场的销售和运营渠道，并对中美汽车贸易和全球汽车产业格局产生深远影响。
 
-**标签**: `#Federal Reserve`, `#Interest Rates`, `#Inflation`, `#Monetary Policy`
-
----
-
-<a id="item-finance-news-2"></a>
-### [甲骨文拟借款百亿美元采购博通芯片并租给 OpenAI](https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html) ⭐️ 8.0/10
-
-据知情人士透露，甲骨文计划向博通借款至多 157 亿美元，用于购买定制芯片并将其租赁给 OpenAI。
-
-telegram · zaihuapd · 12月30日 07:31
-
-**「背景」** 大型科技公司和人工智能企业正通过巨额资金和基础设施合作来满足不断增长的算力需求。
-
-**「影响」** 该融资安排将为人工智能硬件供应链和云计算服务市场带来大量资金注入与硬件支持。
-
-**标签**: `#artificial intelligence`, `#cloud computing`, `#corporate financing`, `#hardware`
-
----
-
-<a id="item-finance-news-3"></a>
-### [市场监管总局发布外卖补贴规范十条](https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=7818677859660477132&amp;amp;channelId=1215) ⭐️ 8.0/10
-
-中国国家市场监督管理总局于 2026 年 12 月 30 日发布《外卖平台补贴行为规范十条》，正式禁止外卖平台强制或变相强制商家和骑手承担补贴成本，并要求开展补贴须至少提前 7 日公开交易规则。
-
-telegram · zaihuapd · 12月30日 12:53
-
-**「背景」** 此前外卖平台普遍存在通过“拼补贴、拼价格、控流量”进行非理性竞争的现象，监管部门认为这损害了经营者、骑手和消费者的利益并加剧了市场的不正当竞争。
-
-**「影响」** 外卖平台企业需要调整现有的补贴分摊机制和规则公示流程，这有助于减轻商家和骑手的成本负担并规范市场竞争秩序。
-
-**标签**: `#Regulation`, `#Food Delivery`, `#Antitrust`, `#E-commerce`, `#Market Supervision`
-
----
-
-<a id="item-finance-news-4"></a>
-### [淘宝闪购与美团因违规各被罚款 200 万元](https://www.jfdaily.com/sgh/detail?id=4121688) ⭐️ 7.0/10
-
-淘宝闪购和美团因相关业务存在违规行为，分别被上海市市场监督管理局和北京市市场监督管理局各罚款 200 万元人民币。
-
-telegram · zaihuapd · 12月30日 09:01
-
-**「背景」** 淘宝闪购在未经商户协商的情况下擅自获取了商户的核心经营权限，而美团则因未核查处置商家被强制参加活动的投诉且未经授权擅自开通业务而受到处罚。
-
-**「影响」** 这一处罚促使电商平台加强对商户自主经营权的尊重和平台规则的合规治理。
-
-**标签**: `#Regulation`, `#E-commerce`, `#Meituan`, `#Taobao`, `#Antitrust`
-
----
-
-<a id="item-finance-news-5"></a>
-### [工信部与市场监管总局赴车企督导优化账期](https://www.cls.cn/detail/2577259) ⭐️ 7.0/10
-
-中国工业和信息化部会同市场监管总局近期组织专家赴比亚迪、赛力斯等企业开展现场督导，调查货款支付周期并督促落实中小企业款项支付条例。
-
-telegram · zaihuapd · 12月30日 10:01
-
-**「背景」** 中小企业在产业链中常因大企业付款周期长而面临资金周转压力，相关部门正通过常态化监督检查机制推动企业按时支付供应商账款。
-
-**「影响」** 汽车及动力电池行业的供应链企业有望获得更准时的货款支付，从而缓解中小企业的资金压力。
-
-**标签**: `#supply chain`, `#regulatory policy`, `#automotive`, `#BYD`, `#Seres`
+**标签**: `#US-China relations`, `#Automotive industry`, `#Trade policy`, `#National security`
 
 ---
 {% endraw %}
